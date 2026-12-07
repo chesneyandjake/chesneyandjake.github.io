@@ -230,7 +230,7 @@
       <div class="check"></div>
       <h2 id="thanksTitle">Thank you!</h2>
       <p class="sub" id="thanksText"></p>
-      <a class="btn alt hidden" id="addressBtn" target="_blank" rel="noopener">Share your mailing address</a>
+      <a class="btn alt hidden" id="addressBtn" target="_blank" rel="noopener">Share your contact info &amp; address</a>
       <a class="btn ghost hidden" id="websiteBtn" target="_blank" rel="noopener">Visit our wedding website</a>
       <button class="skip" id="againBtn" type="button">Answer for someone else</button>
     </div>
@@ -255,11 +255,13 @@
     API_URL: 'https://script.google.com/macros/s/AKfycbxlIDvIWq4EYNCkEsZFeOJMhg4dUmTTvrOWOo1lTOcf7ViQTFsuLedziWZEPT5mmnZ2uA/exec',
     // YouTube video ID, e.g. for https://youtu.be/AbC123xyz use 'AbC123xyz'
     VIDEO_ID: '',
-    KNOT_ADDRESS_URL: 'https://www.theknot.com/ac/chesneyjacob',
-    KNOT_WEBSITE_URL: ''
+    // Joy contact & address form (shown to every guest after they answer)
+    ADDRESS_FORM_URL: 'https://withjoy.com/contact/KcXe5rYgol/landing',
+    // Joy wedding website (leave '' until it's published)
+    WEBSITE_URL: ''
   };
   // ====================================================
-  var VIDEO_ID = CONFIG.VIDEO_ID, KNOT_ADDRESS_URL = CONFIG.KNOT_ADDRESS_URL, KNOT_WEBSITE_URL = CONFIG.KNOT_WEBSITE_URL;
+  var VIDEO_ID = CONFIG.VIDEO_ID, ADDRESS_FORM_URL = CONFIG.ADDRESS_FORM_URL, WEBSITE_URL = CONFIG.WEBSITE_URL;
   function unset(v){ return !v || v.indexOf('PASTE_') === 0; }
   document.documentElement.className += ' js';
   document.querySelectorAll('.photo').forEach(function(el){ el.classList.add('reveal'); });
@@ -457,11 +459,11 @@
         var who2 = (res.members && res.members.length > 1 && hh && hh !== state.name) ? hh : first;
         document.getElementById('thanksTitle').textContent = 'Thank you, ' + who2 + '!';
         var who = (res.members && res.members.length > 1) ? ' for ' + res.members.join(', ') : '';
-        document.getElementById('thanksText').textContent = 'We saved “' + res.preference + '”' + who + '. We can’t wait to celebrate with you.';
+        document.getElementById('thanksText').textContent = 'We saved “' + res.preference + '”' + who + '. We can’t wait to celebrate with you.' + (ADDRESS_FORM_URL ? ' One last step: share your contact info' + (res.preference === 'Digital + paper' ? ' and mailing address' : '') + ' so your invitation reaches you.' : '');
         var addr = document.getElementById('addressBtn');
-        if (res.preference === 'Digital + paper'){ addr.href = KNOT_ADDRESS_URL; addr.classList.remove('hidden'); } else { addr.classList.add('hidden'); }
+        if (ADDRESS_FORM_URL){ addr.href = ADDRESS_FORM_URL; addr.classList.remove('hidden'); } else { addr.classList.add('hidden'); }
         var web = document.getElementById('websiteBtn');
-        if (KNOT_WEBSITE_URL){ web.href = KNOT_WEBSITE_URL; web.classList.remove('hidden'); }
+        if (WEBSITE_URL){ web.href = WEBSITE_URL; web.classList.remove('hidden'); }
         document.getElementById('formView').classList.add('hidden');
         document.getElementById('doneView').classList.remove('hidden');
         submitBtn.textContent = 'Send my answer';
