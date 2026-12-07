@@ -191,7 +191,6 @@
     <figure class="photo p-c"><img alt="Chesney and Jake on a sofa by a tall window" style="object-position:50% 60%" src="couch.jpg"></figure>
     <figure class="photo p-d"><img alt="Chesney and Jake kissing by a garden gate" style="object-position:48% 55%" src="garden.jpg"></figure>
   </section>
-  <button class="skip" id="skipBtn" type="button">Skip to the question ↓</button>
 
   <section class="card reveal" id="formCard" aria-labelledby="q">
     <div id="formView">
@@ -391,7 +390,6 @@
   // ---------- Video ----------
   var formCard = document.getElementById('formCard');
   function goToQuestion(){ formCard.scrollIntoView({behavior:'smooth', block:'start'}); }
-  document.getElementById('skipBtn').onclick = goToQuestion;
   if (!unset(VIDEO_ID)) {
     document.getElementById('videoPh').classList.add('hidden');
     var tag = document.createElement('script'); tag.src = 'https://www.youtube.com/iframe_api'; document.head.appendChild(tag);
