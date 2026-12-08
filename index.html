@@ -128,25 +128,19 @@
   .members{color:var(--muted);font-size:14px;margin-top:4px}
   footer{text-align:center;color:var(--muted);font-size:13px;margin-top:26px}
   .hidden{display:none !important}
-  /* ---------- Photo + video grid (2-1-2 on wide screens, 2 / video / 2 on phones) ---------- */
-  .gallery{display:grid;gap:12px;margin-top:6px;
-    grid-template-columns:1fr 1fr;grid-template-areas:"a c" "v v" "b d"}
-  .vidcell{grid-area:v;background:var(--white);border:1px solid var(--line);border-radius:18px;padding:10px;
+  /* ---------- Video on top (full width), photos in a 2x2 grid below the question ---------- */
+  .vidwide{background:var(--white);border:1px solid var(--line);border-radius:18px;padding:10px;margin-top:6px;
     box-shadow:0 8px 24px rgba(94,75,139,.08)}
-  .gallery .video{aspect-ratio:9/16}
-  .gallery[data-shape=wide] .video{aspect-ratio:16/9}
+  .vidwide .video{aspect-ratio:16/9}
+  .gallery2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:22px}
   .photo{margin:0;position:relative;aspect-ratio:4/5;background:#fff;padding:6px;border-radius:14px;
     border:1px solid var(--line);box-shadow:0 8px 22px rgba(94,75,139,.10);overflow:hidden}
   .photo img{position:absolute;inset:6px;width:calc(100% - 12px);height:calc(100% - 12px);object-fit:cover;border-radius:9px;display:block}
-  .p-a{grid-area:a}.p-b{grid-area:b}.p-c{grid-area:c}.p-d{grid-area:d}
   @media (min-width:760px){
-    .gallery{position:relative;left:50%;transform:translateX(-50%);width:min(980px,calc(100vw - 36px));gap:16px;
-      grid-template-columns:1fr 1.3fr 1fr;grid-template-rows:1fr 1fr;grid-template-areas:"a v c" "b v d"}
-    .gallery[data-shape=wide]{grid-template-columns:1fr 2.2fr 1fr;grid-template-rows:minmax(190px,1fr) minmax(190px,1fr)}
-    .gallery .photo{aspect-ratio:auto}
-    .gallery[data-shape=wide] .vidcell{display:flex;align-items:center}
-    .p-a{transform:rotate(-1.5deg)}.p-c{transform:rotate(1.5deg)}
-    .p-b{transform:rotate(1deg)}.p-d{transform:rotate(-1deg)}
+    .vidwide,.gallery2{position:relative;left:50%;transform:translateX(-50%);width:min(860px,calc(100vw - 36px))}
+    .gallery2{gap:18px}
+    .gallery2 .photo:nth-child(1){rotate:-1.2deg}.gallery2 .photo:nth-child(2){rotate:1.2deg}
+    .gallery2 .photo:nth-child(3){rotate:1deg}.gallery2 .photo:nth-child(4){rotate:-1deg}
   }
   .preview-flag{background:var(--butter);color:var(--ink);font-size:12px;text-align:center;padding:6px;border-radius:8px;margin-bottom:14px}
 </style>
@@ -178,18 +172,11 @@
     <div class="reveal"><svg class="divider" viewBox="0 0 240 40" aria-hidden="true"><path d="M10 20 H92 M148 20 H230" stroke="#9CAF88" stroke-width="1" stroke-linecap="round"/><ellipse cx="112.0" cy="16.8" rx="4.6" ry="1.9" transform="rotate(35.0 112.0 16.8)" fill="#9CAF88" opacity="1"/><ellipse cx="109.0" cy="23.2" rx="4.6" ry="1.9" transform="rotate(-35.0 109.0 23.2)" fill="#9CAF88" opacity="1"/><ellipse cx="106.0" cy="16.8" rx="4.6" ry="1.9" transform="rotate(35.0 106.0 16.8)" fill="#9CAF88" opacity="1"/><ellipse cx="103.0" cy="23.2" rx="4.6" ry="1.9" transform="rotate(-35.0 103.0 23.2)" fill="#9CAF88" opacity="1"/><ellipse cx="100.0" cy="16.8" rx="4.6" ry="1.9" transform="rotate(35.0 100.0 16.8)" fill="#9CAF88" opacity="1"/><ellipse cx="97.0" cy="23.2" rx="4.6" ry="1.9" transform="rotate(-35.0 97.0 23.2)" fill="#9CAF88" opacity="1"/><ellipse cx="94.0" cy="16.8" rx="4.6" ry="1.9" transform="rotate(35.0 94.0 16.8)" fill="#9CAF88" opacity="1"/><ellipse cx="91.0" cy="23.2" rx="4.6" ry="1.9" transform="rotate(-35.0 91.0 23.2)" fill="#9CAF88" opacity="1"/><ellipse cx="128.0" cy="16.8" rx="4.6" ry="1.9" transform="rotate(-35.0 128.0 16.8)" fill="#9CAF88" opacity="1"/><ellipse cx="131.0" cy="23.2" rx="4.6" ry="1.9" transform="rotate(35.0 131.0 23.2)" fill="#9CAF88" opacity="1"/><ellipse cx="134.0" cy="16.8" rx="4.6" ry="1.9" transform="rotate(-35.0 134.0 16.8)" fill="#9CAF88" opacity="1"/><ellipse cx="137.0" cy="23.2" rx="4.6" ry="1.9" transform="rotate(35.0 137.0 23.2)" fill="#9CAF88" opacity="1"/><ellipse cx="140.0" cy="16.8" rx="4.6" ry="1.9" transform="rotate(-35.0 140.0 16.8)" fill="#9CAF88" opacity="1"/><ellipse cx="143.0" cy="23.2" rx="4.6" ry="1.9" transform="rotate(35.0 143.0 23.2)" fill="#9CAF88" opacity="1"/><ellipse cx="146.0" cy="16.8" rx="4.6" ry="1.9" transform="rotate(-35.0 146.0 16.8)" fill="#9CAF88" opacity="1"/><ellipse cx="149.0" cy="23.2" rx="4.6" ry="1.9" transform="rotate(35.0 149.0 23.2)" fill="#9CAF88" opacity="1"/><circle cx="120" cy="20" r="3" fill="#B7A6D6"/></svg></div>
   </header>
 
-  <!-- Video shape: set data-shape to "vertical" (filmed upright on a phone) or "wide" (filmed sideways) -->
-  <section class="gallery" data-shape="vertical" aria-label="A message from Chesney and Jake">
-    <div class="vidcell reveal">
-      <div class="video" id="videoBox">
-        <div id="player"></div>
-        <div class="ph" id="videoPh"><div class="play"></div>Our video is coming soon</div>
-      </div>
+  <section class="vidwide reveal" aria-label="A message from Chesney and Jake">
+    <div class="video" id="videoBox">
+      <div id="player"></div>
+      <div class="ph" id="videoPh"><div class="play"></div>Our video is coming soon</div>
     </div>
-    <figure class="photo p-a"><img alt="Chesney laughing as Jake hugs her on a rooftop" style="object-position:50% 30%" src="roof.jpg"></figure>
-    <figure class="photo p-b"><img alt="Chesney showing her engagement ring" style="object-position:50% 55%" src="ring.jpg"></figure>
-    <figure class="photo p-c"><img alt="Chesney and Jake on a sofa by a tall window" style="object-position:50% 60%" src="couch.jpg"></figure>
-    <figure class="photo p-d"><img alt="Chesney and Jake kissing by a garden gate" style="object-position:48% 55%" src="garden.jpg"></figure>
   </section>
 
   <section class="card reveal" id="formCard" aria-labelledby="q">
@@ -233,6 +220,13 @@
       <a class="btn ghost hidden" id="websiteBtn" target="_blank" rel="noopener">Visit our wedding website</a>
       <button class="skip" id="againBtn" type="button">Answer for someone else</button>
     </div>
+  </section>
+
+  <section class="gallery2" aria-label="Photos of Chesney and Jake">
+    <figure class="photo"><img alt="Jake and Chesney hugging on a Charleston street" style="object-position:50% 35%" src="stroll.jpg"></figure>
+    <figure class="photo"><img alt="Chesney and Jake walking arm in arm under a palm tree" style="object-position:50% 68%" src="palms.jpg"></figure>
+    <figure class="photo"><img alt="Chesney and Jake nose to nose by a window with dark shutters" style="object-position:50% 52%" src="shutters.jpg"></figure>
+    <figure class="photo"><img alt="Chesney laughing as she and Jake walk down the street" style="object-position:50% 30%" src="laugh.jpg"></figure>
   </section>
 
   <section class="card cal reveal" aria-labelledby="calTitle">
