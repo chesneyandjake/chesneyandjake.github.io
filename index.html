@@ -2,9 +2,10 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Chesney &amp; Jake · Save the Date</title>
 <meta name="description" content="Save the date for May 22, 2027 at Abney Hall. Tell us how you'd like your invitation.">
+<meta name="theme-color" content="#4E5A2B">
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="favicon.png">
 <meta property="og:title" content="Chesney &amp; Jake · Save the Date">
@@ -14,175 +15,242 @@
 <meta property="og:image" content="https://chesneyandjake.github.io/preview.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@400;500&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
 <style>
   :root{
-    --lavender:#B7A6D6; --lavender-deep:#5E4B8B; --lavender-soft:#F1ECF8;
-    --sage:#9CAF88; --sage-deep:#5F7350; --sage-soft:#EEF2EA;
-    --butter:#F3E5AB; --butter-soft:#FBF6E2;
-    --ink:#2F2A38; --muted:#6E6878; --line:#E4DEEC; --white:#FFFFFF;
+    --olive:#4E5A2B; --olive-2:#5C6834; --olive-3:#7A8650; --olive-soft:#E6E8D6;
+    --ivory:#F7F3EA; --paper:#FCFAF4; --cream:#EFE8D8;
+    --lav:#B7A6D6; --lav-2:#8C78B8; --lav-soft:#EFEAF7;
+    --ink:#2E3320; --muted:#6F725F; --line:#D9D3C2;
+    --script:'Pinyon Script',cursive; --serif:'Cormorant Garamond',Georgia,serif; --body:'EB Garamond',Georgia,serif;
   }
   *{box-sizing:border-box}
-  html,body{margin:0;background-color:var(--butter-soft);color:var(--ink);
-    font-family:'Jost',system-ui,-apple-system,Segoe UI,sans-serif;font-size:16px;line-height:1.5}
-  body{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .38 0 0 0 0 .25 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");overflow-x:hidden}
-  .wrap{max-width:560px;margin:0 auto;padding:28px 18px 56px;position:relative;z-index:1}
-  /* Botanical corners + divider */
-  .sprig{position:absolute;top:0;width:150px;height:auto;opacity:.75;pointer-events:none;z-index:0}
-  .sprig.tl{left:0}.sprig.tr{right:0}
-  @media (min-width:760px){.sprig{width:230px}}
-  .divider{display:block;width:200px;height:34px;margin:14px auto 0}
-  /* Monogram, greeting, countdown */
-  .mono{display:block;margin:0 auto 8px}
-  .xmas{font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-size:19px;color:var(--sage-deep);margin-bottom:10px}
-  .countdown{margin-top:10px;display:inline-flex;align-items:baseline;gap:8px;padding:6px 16px;border-radius:999px;background:rgba(255,255,255,.7);
-    border:1px solid var(--line);font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--sage-deep)}
-  .countdown b{font-family:'Cormorant Garamond',Georgia,serif;font-size:24px;letter-spacing:0;color:var(--lavender-deep);font-weight:600}
-  /* Calendar card */
-  .cal{text-align:center}
-  .cal .row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
-  .cal .btn{margin-top:0;font-size:15px;padding:13px 12px}
-  /* Snow + confetti layers */
-  #snow,#confetti{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
-  #snow{z-index:0}#confetti{z-index:60}
-  /* Fade-in on scroll (only when JS runs) */
-  .js .reveal{opacity:0;translate:0 16px;transition:opacity .8s ease,translate .8s ease}
-  .js .reveal.in{opacity:1;translate:0 0}
-  /* Envelope intro */
-  .intro{position:fixed;inset:0;z-index:100;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;
-    background-color:var(--butter-soft);background-image:inherit;transition:opacity .7s ease,visibility .7s}
+  html{background:var(--ivory)}
+  body{margin:0;color:var(--ink);font-family:var(--body);font-size:18px;line-height:1.5;overflow-x:hidden;background:transparent}
+  body:before{content:"";position:fixed;inset:0;z-index:-2;background:var(--ivory) url("silk.jpg") center/cover no-repeat}
+  .hidden{display:none !important}
+  .caps{font-family:var(--serif);text-transform:uppercase;letter-spacing:.2em;font-weight:600}
+  .script{font-family:var(--script);font-weight:400}
+  a{color:inherit}
+
+  /* ---------- Envelope intro ---------- */
+  .intro{position:fixed;inset:0;z-index:100;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:24px;
+    background:var(--ivory) url("silk.jpg") center/cover no-repeat;transition:opacity .8s ease,visibility .8s}
   .intro.gone{opacity:0;visibility:hidden}
-  .env{position:relative;width:min(300px,78vw);aspect-ratio:3/2;border:0;padding:0;background:none;cursor:pointer;perspective:900px}
-  .env .back{position:absolute;inset:0;background:var(--lavender-soft);border:1.5px solid var(--lavender);border-radius:10px}
-  .env .letter{position:absolute;left:7%;right:7%;top:8%;bottom:6%;background:#fff;border-radius:6px;border:1px solid var(--line);
-    display:flex;flex-direction:column;align-items:center;justify-content:center;transition:transform .9s cubic-bezier(.2,.7,.2,1) .45s;z-index:1}
-  .env .letter span{font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:var(--sage-deep)}
-  .env .letter em{font-family:'Cormorant Garamond',Georgia,serif;font-size:26px;color:var(--lavender-deep)}
-  .env .front{position:absolute;inset:0;z-index:2;border-radius:10px;overflow:hidden;pointer-events:none}
-  .env .front:before{content:"";position:absolute;inset:0;background:linear-gradient(160deg,#E9E2F4,#DDD2EE);
-    clip-path:polygon(0 0,50% 56%,100% 0,100% 100%,0 100%)}
-  .env .front:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(94,75,139,.08),transparent 30%,transparent 70%,rgba(94,75,139,.08));
-    clip-path:polygon(0 0,50% 56%,100% 0,100% 100%,0 100%)}
-  .env .flap{position:absolute;left:0;right:0;top:0;height:62%;z-index:3;background:var(--lavender);clip-path:polygon(0 0,100% 0,50% 100%);
-    transform-origin:top;transition:transform .6s ease,z-index 0s .3s;border-radius:10px 10px 0 0}
-  .env .seal{position:absolute;left:50%;top:62%;width:54px;height:54px;margin:-27px 0 0 -27px;border-radius:50%;z-index:4;
-    background:radial-gradient(circle at 35% 30%,#7A66A8,var(--lavender-deep));box-shadow:0 3px 8px rgba(0,0,0,.18);
-    display:flex;align-items:center;justify-content:center;color:var(--butter);font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-size:20px;
-    transition:opacity .3s}
+  .intro .from{font-size:13px;color:var(--olive);text-align:center}
+  .intro .names{font-family:var(--script);font-size:clamp(46px,13vw,78px);line-height:1;color:var(--olive);margin-top:-4px;text-align:center}
+  .intro .names i{font-style:normal;color:var(--lav-2)}
+  .env{position:relative;width:min(340px,84vw);aspect-ratio:3/2;border:0;padding:0;background:none;cursor:pointer;perspective:1000px;margin-top:6px}
+  .env .body{position:absolute;inset:0;border-radius:8px;background:linear-gradient(180deg,#5A6632,#48532A);box-shadow:0 14px 30px rgba(46,51,32,.28)}
+  .env .card{position:absolute;left:6%;right:6%;top:7%;bottom:8%;border-radius:4px;background:var(--paper);
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;transition:transform 1s cubic-bezier(.2,.7,.2,1) .5s;z-index:1}
+  .env .card span{font-family:var(--serif);font-size:10px;letter-spacing:.28em;text-transform:uppercase;color:var(--olive)}
+  .env .card em{font-family:var(--script);font-style:normal;font-size:34px;color:var(--olive);line-height:1.1}
+  .env .pocket{position:absolute;inset:0;z-index:2;border-radius:8px;overflow:hidden;pointer-events:none}
+  .env .pocket:before{content:"";position:absolute;inset:0;background:linear-gradient(160deg,#66733A,#525E2E);clip-path:polygon(0 0,50% 58%,100% 0,100% 100%,0 100%)}
+  .env .pocket:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.10),transparent 28%,transparent 72%,rgba(0,0,0,.10));clip-path:polygon(0 0,50% 58%,100% 0,100% 100%,0 100%)}
+  .env .flap{position:absolute;left:0;right:0;top:0;height:64%;z-index:3;transform-origin:top;transition:transform .7s ease,z-index 0s .35s;
+    background:linear-gradient(180deg,#5F6B36,#4E5A2B);clip-path:polygon(0 0,100% 0,56% 92%,50% 100%,44% 92%);border-radius:8px 8px 0 0;
+    filter:drop-shadow(0 2px 2px rgba(0,0,0,.2))}
+  .env .seal{position:absolute;left:50%;top:64%;width:66px;margin:-36px 0 0 -33px;z-index:4;transition:opacity .35s,transform .35s;filter:drop-shadow(0 3px 4px rgba(0,0,0,.25))}
   .intro.open .flap{transform:rotateX(180deg);z-index:0}
-  .intro.open .seal{opacity:0}
-  .intro.open .letter{transform:translateY(-58%)}
-  .tap{font-size:13px;letter-spacing:.24em;text-transform:uppercase;color:var(--lavender-deep);animation:pulse 2s ease-in-out infinite}
-  .intro .skipintro{background:none;border:0;color:var(--muted);font:inherit;font-size:13px;text-decoration:underline;cursor:pointer}
-  @keyframes pulse{50%{opacity:.45}}
+  .intro.open .seal{opacity:0;transform:scale(.8)}
+  .intro.open .card{transform:translateY(-62%)}
+  .tap{font-size:13px;color:var(--olive);animation:pulse 2.2s ease-in-out infinite;margin-top:6px}
+  .skipintro{background:none;border:0;color:var(--muted);font-family:var(--body);font-size:15px;text-decoration:underline;cursor:pointer}
+  @keyframes pulse{50%{opacity:.4}}
+
+  /* ---------- Layout ---------- */
+  .wrap{max-width:560px;margin:0 auto;padding:26px 18px 0;position:relative}
+  .preview-flag{background:var(--lav-soft);color:var(--ink);font-size:14px;text-align:center;padding:6px;border-radius:8px;margin-bottom:14px}
+  .xmas{text-align:center;font-family:var(--script);font-size:30px;color:var(--olive-2);margin:0 0 6px}
+  .xmas i{font-style:normal;color:var(--lav-2)}
+  .js .reveal{opacity:0;translate:0 18px;transition:opacity .9s ease,translate .9s ease}
+  .js .reveal.in{opacity:1;translate:0 0}
   @media (prefers-reduced-motion:reduce){.js .reveal{opacity:1;translate:none;transition:none}.tap{animation:none}}
 
-  header{text-align:center;padding:12px 0 22px}
-  .eyebrow{letter-spacing:.28em;text-transform:uppercase;font-size:12px;color:var(--sage-deep);font-weight:500}
-  h1{font-family:'Cormorant Garamond',Georgia,serif;font-weight:500;font-size:46px;line-height:1.05;margin:10px 0 6px;color:var(--lavender-deep)}
-  h1 .amp{font-style:italic;color:var(--lavender)}
-  .date{font-family:'Cormorant Garamond',Georgia,serif;font-size:21px;color:var(--ink)}
-  .card{background:var(--white);border:1px solid var(--line);border-radius:18px;padding:22px;margin-top:18px;
-    box-shadow:0 8px 24px rgba(94,75,139,.07)}
-  .video{position:relative;width:100%;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:var(--lavender-soft)}
+  /* ---------- Hero collage ---------- */
+  .collage{position:relative;width:100%;aspect-ratio:1/1.32;container-type:inline-size;margin-top:4px}
+  .collage .envart{position:absolute;right:-2%;top:0;width:62%;transform:rotate(6deg);filter:drop-shadow(0 12px 18px rgba(46,51,32,.22))}
+  .collage .envart svg{display:block;width:100%;height:auto}
+  .arch{position:absolute;left:1%;top:24%;width:60%;height:70%;padding:13% 7% 8%;text-align:center;transform:rotate(-2.5deg);
+    background:linear-gradient(180deg,#FDFBF6,#F6F1E5);border-radius:50% 50% 10px 10px / 26% 26% 10px 10px;
+    box-shadow:0 16px 30px rgba(46,51,32,.18),0 2px 4px rgba(46,51,32,.08);display:flex;flex-direction:column;align-items:center;justify-content:center}
+  .arch:before,.arch:after{content:"";position:absolute;pointer-events:none;border-radius:inherit}
+  .arch:before{inset:3.5%;border:1px solid var(--olive-3)}
+  .arch:after{inset:5.5%;border:1px solid rgba(122,134,80,.45)}
+  .arch .pre{font-family:var(--serif);font-weight:600;text-transform:uppercase;letter-spacing:.18em;color:var(--olive);font-size:11px;font-size:2.35cqw;line-height:1.45}
+  .arch .nm{font-family:var(--script);color:var(--olive);font-size:42px;font-size:10.6cqw;line-height:1;margin-top:5%}
+  .arch .nm.second{margin-top:0;padding-left:22%}
+  .arch .amp{font-family:var(--script);color:var(--lav-2);font-size:28px;font-size:7cqw;line-height:.6;margin:2% 0 0 -24%}
+  .arch .when{font-family:var(--serif);font-weight:600;text-transform:uppercase;letter-spacing:.16em;color:var(--olive);font-size:12px;font-size:2.55cqw;line-height:1.55;margin-top:7%}
+  .arch .when span{display:block}
+  .maps{display:inline-block;margin-top:7%;padding:.55em 1.3em;border-radius:999px;background:var(--olive);color:var(--ivory);text-decoration:none;
+    font-family:var(--serif);font-weight:600;text-transform:uppercase;letter-spacing:.16em;font-size:10px;font-size:2.1cqw}
+  .polaroid{position:absolute;background:#fff;padding:3.2% 3.2% 12%;box-shadow:0 14px 26px rgba(46,51,32,.22),0 1px 3px rgba(0,0,0,.1)}
+  .polaroid img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover}
+  .polaroid .cap{position:absolute;left:0;right:0;bottom:2.5%;text-align:center;font-family:var(--script);color:var(--olive);font-size:20px;font-size:5.2cqw;line-height:1}
+  .collage .polaroid{right:2%;top:52%;width:39%;transform:rotate(5deg)}
+  .collage .sprig{position:absolute;left:-9%;bottom:-9%;width:34%;transform:rotate(-6deg);opacity:.95}
+  .collage .sprig svg{width:100%;height:auto;display:block}
+  .tape{position:absolute;top:-6%;left:50%;width:34%;height:9%;margin-left:-17%;background:rgba(183,166,214,.55);transform:rotate(-4deg);
+    box-shadow:0 1px 2px rgba(0,0,0,.06)}
+
+  /* ---------- Section headings ---------- */
+  .sh{text-align:center;margin:46px 0 14px}
+  .sh .script{display:block;font-size:52px;line-height:1;color:var(--olive)}
+  .sh .caps{display:block;font-size:12px;color:var(--olive-3);margin-top:8px}
+  .rule{display:flex;align-items:center;justify-content:center;gap:10px;margin:10px auto 0;color:var(--lav-2)}
+  .rule:before,.rule:after{content:"";height:1px;width:70px;background:var(--olive-3);opacity:.6}
+  .rule i{width:7px;height:7px;border-radius:50%;background:var(--lav);display:block}
+
+  /* ---------- Video (framed print) ---------- */
+  .frame{background:var(--paper);padding:12px;border-radius:4px;position:relative;
+    box-shadow:0 16px 32px rgba(46,51,32,.18),0 2px 4px rgba(46,51,32,.08)}
+  .frame:before{content:"";position:absolute;inset:5px;border:1px solid var(--olive-3);opacity:.6;pointer-events:none;border-radius:2px}
+  .video{position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;background:var(--olive);border-radius:2px}
   .video iframe,.video #player{position:absolute;inset:0;width:100%;height:100%;border:0}
-  .video .ph{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;
-    color:var(--lavender-deep);text-align:center;padding:16px;font-size:14px}
-  .ph .play{width:56px;height:56px;border-radius:50%;background:var(--lavender);display:flex;align-items:center;justify-content:center;margin-bottom:10px}
-  .ph .play:after{content:"";border-left:16px solid #fff;border-top:10px solid transparent;border-bottom:10px solid transparent;margin-left:4px}
-  .skip{display:block;text-align:center;margin-top:12px;font-size:14px;color:var(--lavender-deep);text-decoration:underline;cursor:pointer;background:none;border:0;width:100%}
-  h2{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;font-size:27px;line-height:1.15;margin:0 0 6px;color:var(--ink)}
-  .sub{color:var(--muted);margin:0 0 18px;font-size:15px}
-  label.step{display:block;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--sage-deep);font-weight:500;margin:18px 0 8px}
+  .video .ph{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:16px;
+    color:var(--ivory);background:radial-gradient(ellipse at 50% 40%,#66733A,#46512A)}
+  .ph .play{width:62px;height:62px;border-radius:50%;border:1.5px solid rgba(247,243,234,.8);display:flex;align-items:center;justify-content:center;margin-bottom:10px}
+  .ph .play:after{content:"";border-left:17px solid var(--ivory);border-top:11px solid transparent;border-bottom:11px solid transparent;margin-left:5px}
+  .ph .script{font-size:34px;line-height:1}
+  .ph .caps{font-size:11px;color:var(--lav);margin-top:6px}
+
+  /* ---------- Kindly let us know (olive card) ---------- */
+  .rsvp{margin-top:26px;background:linear-gradient(180deg,#56622F,#4A5528);color:var(--ivory);border-radius:6px;padding:30px 22px 26px;position:relative;
+    box-shadow:0 18px 36px rgba(46,51,32,.28)}
+  .rsvp:before{content:"";position:absolute;inset:7px;border:1px solid rgba(247,243,234,.35);border-radius:3px;pointer-events:none}
+  .rsvp h2{margin:0;text-align:center;font-family:var(--script);font-weight:400;font-size:50px;line-height:1.05;color:var(--ivory)}
+  .rsvp .lead{text-align:center;font-family:var(--serif);font-weight:600;text-transform:uppercase;letter-spacing:.16em;font-size:13px;line-height:1.6;margin:10px auto 4px;max-width:340px;color:#E9E6D4}
+  .rsvp .sub{text-align:center;font-size:16px;color:rgba(247,243,234,.78);margin:0 0 8px}
+  label.step{display:block;font-family:var(--serif);font-weight:600;text-transform:uppercase;letter-spacing:.16em;font-size:12px;color:var(--lav);margin:22px 0 8px}
   .search{position:relative}
-  input[type=text]{width:100%;font:inherit;padding:14px 16px;border:1.5px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);outline:none}
-  input[type=text]:focus{border-color:var(--lavender)}
-  .results{list-style:none;margin:6px 0 0;padding:0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff}
-  .results li{padding:12px 16px;border-top:1px solid var(--line);cursor:pointer}
+  input[type=text]{width:100%;font-family:var(--body);font-size:17px;padding:13px 15px;border:1px solid rgba(247,243,234,.55);border-radius:4px;
+    background:rgba(247,243,234,.12);color:var(--ivory);outline:none;-webkit-appearance:none}
+  input[type=text]::placeholder{color:rgba(247,243,234,.6)}
+  input[type=text]:focus{border-color:var(--lav);background:rgba(247,243,234,.18)}
+  .results{list-style:none;margin:6px 0 0;padding:0;border-radius:4px;overflow:hidden;background:var(--paper);color:var(--ink);box-shadow:0 10px 24px rgba(0,0,0,.25)}
+  .results li{padding:12px 15px;border-top:1px solid var(--line);cursor:pointer}
   .results li:first-child{border-top:0}
-  .results li:hover,.results li:focus{background:var(--lavender-soft);outline:none}
-  .results .hh{display:block;font-size:13px;color:var(--muted)}
-  .results .other{color:var(--lavender-deep);font-size:14px}
-  .hint{font-size:13px;color:var(--muted);margin-top:6px;min-height:18px}
-  .chosen{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 16px;border-radius:12px;background:var(--sage-soft);border:1.5px solid var(--sage)}
+  .results li:hover,.results li:focus{background:var(--lav-soft);outline:none}
+  .results .hh{display:block;font-size:14px;color:var(--muted)}
+  .results .other{color:var(--olive);font-size:15px;font-style:italic}
+  .hint{font-size:14px;color:rgba(247,243,234,.7);margin-top:6px;min-height:18px}
+  .chosen{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 15px;border-radius:4px;background:var(--paper);color:var(--ink)}
   .chosen b{font-weight:500}
-  .chosen button{background:none;border:0;color:var(--sage-deep);text-decoration:underline;font:inherit;font-size:14px;cursor:pointer}
+  .members{color:var(--muted);font-size:15px;margin-top:2px}
+  .chosen button{background:none;border:0;color:var(--olive);text-decoration:underline;font-family:var(--body);font-size:15px;cursor:pointer}
   .options{display:grid;gap:10px}
-  .opt{display:flex;gap:14px;align-items:flex-start;text-align:left;width:100%;font:inherit;color:inherit;padding:16px;border-radius:14px;
-    border:1.5px solid var(--line);background:#fff;cursor:pointer;transition:border-color .15s,background .15s}
-  .opt:hover{border-color:var(--lavender)}
-  .opt[aria-pressed=true]{border-color:var(--lavender-deep);background:var(--lavender-soft)}
-  .dot{flex:0 0 22px;height:22px;border-radius:50%;border:2px solid var(--lavender);margin-top:2px;position:relative}
-  .opt[aria-pressed=true] .dot:after{content:"";position:absolute;inset:4px;border-radius:50%;background:var(--lavender-deep)}
-  .opt strong{display:block;font-weight:500;font-size:17px}
-  .opt span{color:var(--muted);font-size:14px}
-  .btn{display:block;width:100%;margin-top:22px;padding:15px 18px;border:0;border-radius:999px;font:inherit;font-weight:500;font-size:16px;
-    background:var(--lavender-deep);color:#fff;cursor:pointer;text-align:center;text-decoration:none}
+  .opt{display:flex;gap:14px;align-items:flex-start;text-align:left;width:100%;font-family:var(--body);color:var(--ivory);padding:15px;border-radius:4px;
+    border:1px solid rgba(247,243,234,.45);background:rgba(247,243,234,.06);cursor:pointer;transition:background .2s,border-color .2s,color .2s}
+  .opt:hover{border-color:var(--lav)}
+  .opt[aria-pressed=true]{background:var(--paper);color:var(--ink);border-color:var(--paper)}
+  .dot{flex:0 0 22px;height:22px;border-radius:50%;border:1.5px solid currentColor;margin-top:3px;position:relative}
+  .opt[aria-pressed=true] .dot{border-color:var(--lav-2)}
+  .opt[aria-pressed=true] .dot:after{content:"";position:absolute;inset:4px;border-radius:50%;background:var(--lav-2)}
+  .opt strong{display:block;font-weight:500;font-size:19px;line-height:1.3}
+  .opt span{font-size:15px;opacity:.82}
+  .opt[aria-pressed=true] span{color:var(--muted);opacity:1}
+  .btn{display:block;width:100%;margin-top:22px;padding:14px 18px;border:0;border-radius:999px;cursor:pointer;text-align:center;text-decoration:none;
+    font-family:var(--serif);font-weight:600;text-transform:uppercase;letter-spacing:.18em;font-size:14px;background:var(--paper);color:var(--olive)}
   .btn:disabled{opacity:.45;cursor:default}
-  .btn.alt{background:var(--sage-deep)}
-  .btn.ghost{background:none;color:var(--lavender-deep);border:1.5px solid var(--lavender)}
-  .err{color:#9B2C2C;font-size:14px;margin-top:10px;min-height:18px}
+  .btn.lav{background:var(--lav);color:#2E2546}
+  .btn.ghost{background:none;color:var(--ivory);border:1px solid rgba(247,243,234,.6)}
+  .err{color:#FFD9D0;font-size:15px;margin-top:10px;min-height:18px;text-align:center}
   .done{text-align:center}
-  .done .check{width:58px;height:58px;border-radius:50%;background:var(--sage);margin:4px auto 14px;display:flex;align-items:center;justify-content:center}
-  .done .check:after{content:"";width:18px;height:32px;border:solid #fff;border-width:0 4px 4px 0;transform:rotate(45deg) translate(-2px,-3px)}
-  .members{color:var(--muted);font-size:14px;margin-top:4px}
-  footer{text-align:center;color:var(--muted);font-size:13px;margin-top:26px}
-  .hidden{display:none !important}
-  /* ---------- Video on top (full width), photos in a 2x2 grid below the question ---------- */
-  .vidwide{background:var(--white);border:1px solid var(--line);border-radius:18px;padding:10px;margin-top:6px;
-    box-shadow:0 8px 24px rgba(94,75,139,.08)}
-  .vidwide .video{aspect-ratio:16/9}
-  .gallery2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:22px}
-  .photo{margin:0;position:relative;aspect-ratio:4/5;background:#fff;padding:6px;border-radius:14px;
-    border:1px solid var(--line);box-shadow:0 8px 22px rgba(94,75,139,.10);overflow:hidden}
-  .photo img{position:absolute;inset:6px;width:calc(100% - 12px);height:calc(100% - 12px);object-fit:cover;border-radius:9px;display:block}
+  .done .check{width:62px;height:62px;border-radius:50%;border:1.5px solid var(--lav);margin:2px auto 12px;display:flex;align-items:center;justify-content:center}
+  .done .check:after{content:"";width:16px;height:30px;border:solid var(--ivory);border-width:0 3px 3px 0;transform:rotate(45deg) translate(-2px,-3px)}
+  .done h2{font-size:46px}
+  .done .sub{font-size:17px;color:rgba(247,243,234,.88);margin:10px 0 0}
+  .skip{display:block;text-align:center;margin-top:14px;font-family:var(--body);font-size:15px;color:rgba(247,243,234,.8);text-decoration:underline;cursor:pointer;background:none;border:0;width:100%}
+
+  /* ---------- Polaroid gallery ---------- */
+  .gallery{display:grid;grid-template-columns:1fr 1fr;gap:26px 14px;padding:6px 4px 10px;container-type:inline-size}
+  .gallery .polaroid{position:relative;padding:5% 5% 18%}
+  .gallery .polaroid .cap{font-size:22px;font-size:6.2cqw;bottom:4%}
+  .gallery .polaroid:nth-child(1){transform:rotate(-3deg)}
+  .gallery .polaroid:nth-child(2){transform:rotate(2.5deg) translateY(7%)}
+  .gallery .polaroid:nth-child(3){transform:rotate(2deg) translateY(-4%)}
+  .gallery .polaroid:nth-child(4){transform:rotate(-2.5deg) translateY(5%)}
+  .gallery .polaroid:nth-child(2) .tape{background:rgba(183,166,214,.5)}
+  .gallery .polaroid:nth-child(3) .tape{background:rgba(122,134,80,.35)}
+
+  /* ---------- Countdown band ---------- */
+  .band{margin-top:56px;background:linear-gradient(180deg,#56622F,#46512A);color:var(--ivory);text-align:center;padding:34px 18px calc(30px + env(safe-area-inset-bottom))}
+  .band .nm{font-family:var(--script);font-size:50px;line-height:1}
+  .band .nm i{font-style:normal;color:var(--lav)}
+  .band .when{font-family:var(--serif);font-weight:600;text-transform:uppercase;letter-spacing:.2em;font-size:12px;margin-top:6px;color:#E9E6D4}
+  .cd{display:flex;justify-content:center;gap:4px;margin:18px auto 4px;font-family:var(--serif);font-weight:500}
+  .cd div{min-width:64px}
+  .cd b{display:block;font-size:42px;line-height:1;font-weight:500;font-variant-numeric:tabular-nums}
+  .cd span{display:block;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--lav);margin-top:6px}
+  .cd .sep{min-width:0;font-size:34px;line-height:1;opacity:.5}
+  .band .row{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:420px;margin:22px auto 0}
+  .band .row .btn{margin-top:0;font-size:12px;padding:12px 10px;display:flex;align-items:center;justify-content:center;min-height:50px}
+  .band footer{margin-top:22px;font-family:var(--serif);font-weight:600;text-transform:uppercase;letter-spacing:.18em;font-size:11px;color:rgba(247,243,234,.7)}
+
+  #snow,#confetti{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+  #snow{z-index:-1}#confetti{z-index:60}
+
   @media (min-width:760px){
-    .vidwide,.gallery2{position:relative;left:50%;transform:translateX(-50%);width:min(860px,calc(100vw - 36px))}
-    .gallery2{gap:18px}
-    .gallery2 .photo:nth-child(1){rotate:-1.2deg}.gallery2 .photo:nth-child(2){rotate:1.2deg}
-    .gallery2 .photo:nth-child(3){rotate:1deg}.gallery2 .photo:nth-child(4){rotate:-1deg}
+    .wrap{max-width:760px}
+    .collage{max-width:640px;margin:10px auto 0}
+    .frame,.rsvp{max-width:620px;margin-left:auto;margin-right:auto}
+    .gallery{max-width:660px;margin:0 auto;gap:10px 26px}
+    .sh .script{font-size:62px}
   }
-  .preview-flag{background:var(--butter);color:var(--ink);font-size:12px;text-align:center;padding:6px;border-radius:8px;margin-bottom:14px}
 </style>
 </head>
 <body>
 <div id="intro" class="intro" aria-label="Open your save the date">
+  <div class="from caps">Sent with love from</div>
+  <div class="names">Chesney <i>&amp;</i> Jake</div>
   <button class="env" id="envBtn" type="button" aria-label="Open the envelope">
-    <div class="back"></div>
-    <div class="letter"><span>Save the Date</span><em>Chesney &amp; Jake</em></div>
-    <div class="front"></div><div class="flap"></div><div class="seal">C&amp;J</div>
+    <div class="body"></div>
+    <div class="card"><span>Save the Date</span><em>May 22, 2027</em></div>
+    <div class="pocket"></div><div class="flap"></div>
+    <div class="seal"><svg viewBox="0 0 100 110" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M50,4 C64,4 70,14 84,16 C86,30 96,36 96,55 C96,74 86,80 84,94 C70,96 64,106 50,106 C36,106 30,96 16,94 C14,80 4,74 4,55 C4,36 14,30 16,16 C30,14 36,4 50,4Z" fill="#F4EFE3" stroke="#B7A6D6" stroke-width="2"/><path d="M50,12 C62,12 67,20 78,22 C80,34 88,39 88,55 C88,71 80,76 78,88 C67,90 62,98 50,98 C38,98 33,90 22,88 C20,76 12,71 12,55 C12,39 20,34 22,22 C33,20 38,12 50,12Z" fill="none" stroke="#6B7740" stroke-width=".9"/><text x="50" y="66" text-anchor="middle" font-family="Pinyon Script, cursive" font-size="34" fill="#4E5A2B">C<tspan dx="-2" fill="#8C78B8" font-size="24">&amp;</tspan><tspan dx="-2">J</tspan></text></svg></div>
   </button>
-  <div class="tap">Tap to open</div>
+  <div class="tap caps">Tap the envelope to open</div>
   <button class="skipintro" id="skipIntro" type="button">Skip</button>
 </div>
 <canvas id="snow" aria-hidden="true"></canvas>
 <canvas id="confetti" aria-hidden="true"></canvas>
-<svg class="sprig tl" viewBox="0 0 170 150" aria-hidden="true"><path d="M8.0 8.0 L20.5 9.6 L33.0 12.5 L45.5 16.6 L58.0 22.0 L70.5 28.6 L83.0 36.5 L95.5 45.6 L108.0 56.0 L120.5 67.6 L133.0 80.5 L145.5 94.6 L158.0 110.0" fill="none" stroke="#7D916B" stroke-width="1.3" stroke-linecap="round"/><ellipse cx="28.8" cy="2.1" rx="12.45" ry="5.228999999999999" transform="rotate(-42.0 28.8 2.1)" stroke="#9CAF88" stroke-width="1" fill="none" opacity="1"/><ellipse cx="36.1" cy="22.8" rx="11.9" ry="4.998" transform="rotate(73.3 36.1 22.8)" stroke="#9CAF88" stroke-width="1" fill="none" opacity="1"/><ellipse cx="54.2" cy="11.3" rx="11.35" ry="4.7669999999999995" transform="rotate(-31.7 54.2 11.3)" stroke="#B7A6D6" stroke-width="1" fill="none" opacity="1"/><ellipse cx="59.2" cy="31.6" rx="10.8" ry="4.5360000000000005" transform="rotate(82.9 59.2 31.6)" stroke="#9CAF88" stroke-width="1" fill="none" opacity="1"/><ellipse cx="79.0" cy="25.1" rx="10.25" ry="4.305" transform="rotate(-22.8 79.0 25.1)" stroke="#9CAF88" stroke-width="1" fill="none" opacity="1"/><ellipse cx="82.8" cy="45.2" rx="9.7" ry="4.074" transform="rotate(91.1 82.8 45.2)" stroke="#B7A6D6" stroke-width="1" fill="none" opacity="1"/><ellipse cx="103.4" cy="43.5" rx="9.149999999999999" ry="3.842999999999999" transform="rotate(-15.3 103.4 43.5)" stroke="#9CAF88" stroke-width="1" fill="none" opacity="1"/><ellipse cx="106.9" cy="63.7" rx="8.6" ry="3.6119999999999997" transform="rotate(97.9 106.9 63.7)" stroke="#9CAF88" stroke-width="1" fill="none" opacity="1"/><ellipse cx="127.7" cy="66.5" rx="8.05" ry="3.3810000000000002" transform="rotate(-9.2 127.7 66.5)" stroke="#B7A6D6" stroke-width="1" fill="none" opacity="1"/><ellipse cx="131.4" cy="87.1" rx="7.5" ry="3.15" transform="rotate(103.5 131.4 87.1)" stroke="#9CAF88" stroke-width="1" fill="none" opacity="1"/><ellipse cx="151.7" cy="94.2" rx="6.949999999999999" ry="2.9189999999999996" transform="rotate(-4.1 151.7 94.2)" stroke="#9CAF88" stroke-width="1" fill="none" opacity="1"/><circle cx="49.5" cy="25.6" r="2.2" fill="#B7A6D6" opacity=".8"/><circle cx="99.5" cy="54.6" r="2.2" fill="#B7A6D6" opacity=".8"/><circle cx="137.0" cy="89.5" r="2.2" fill="#B7A6D6" opacity=".8"/></svg>
-<svg class="sprig tr" viewBox="0 0 170 150" aria-hidden="true" style="transform:scaleX(-1)"><path d="M8.0 8.0 L20.5 9.6 L33.0 12.5 L45.5 16.6 L58.0 22.0 L70.5 28.6 L83.0 36.5 L95.5 45.6 L108.0 56.0 L120.5 67.6 L133.0 80.5 L145.5 94.6 L158.0 110.0" fill="none" stroke="#7D916B" stroke-width="1.3" stroke-linecap="round"/><ellipse cx="28.8" cy="2.1" rx="12.45" ry="5.228999999999999" transform="rotate(-42.0 28.8 2.1)" stroke="#9CAF88" stroke-width="1" fill="none" opacity="1"/><ellipse cx="36.1" cy="22.8" rx="11.9" ry="4.998" transform="rotate(73.3 36.1 22.8)" stroke="#9CAF88" stroke-width="1" fill="none" opacity="1"/><ellipse cx="54.2" cy="11.3" rx="11.35" ry="4.7669999999999995" transform="rotate(-31.7 54.2 11.3)" stroke="#B7A6D6" stroke-width="1" fill="none" opacity="1"/><ellipse cx="59.2" cy="31.6" rx="10.8" ry="4.5360000000000005" transform="rotate(82.9 59.2 31.6)" stroke="#9CAF88" stroke-width="1" fill="none" opacity="1"/><ellipse cx="79.0" cy="25.1" rx="10.25" ry="4.305" transform="rotate(-22.8 79.0 25.1)" stroke="#9CAF88" stroke-width="1" fill="none" opacity="1"/><ellipse cx="82.8" cy="45.2" rx="9.7" ry="4.074" transform="rotate(91.1 82.8 45.2)" stroke="#B7A6D6" stroke-width="1" fill="none" opacity="1"/><ellipse cx="103.4" cy="43.5" rx="9.149999999999999" ry="3.842999999999999" transform="rotate(-15.3 103.4 43.5)" stroke="#9CAF88" stroke-width="1" fill="none" opacity="1"/><ellipse cx="106.9" cy="63.7" rx="8.6" ry="3.6119999999999997" transform="rotate(97.9 106.9 63.7)" stroke="#9CAF88" stroke-width="1" fill="none" opacity="1"/><ellipse cx="127.7" cy="66.5" rx="8.05" ry="3.3810000000000002" transform="rotate(-9.2 127.7 66.5)" stroke="#B7A6D6" stroke-width="1" fill="none" opacity="1"/><ellipse cx="131.4" cy="87.1" rx="7.5" ry="3.15" transform="rotate(103.5 131.4 87.1)" stroke="#9CAF88" stroke-width="1" fill="none" opacity="1"/><ellipse cx="151.7" cy="94.2" rx="6.949999999999999" ry="2.9189999999999996" transform="rotate(-4.1 151.7 94.2)" stroke="#9CAF88" stroke-width="1" fill="none" opacity="1"/><circle cx="49.5" cy="25.6" r="2.2" fill="#B7A6D6" opacity=".8"/><circle cx="99.5" cy="54.6" r="2.2" fill="#B7A6D6" opacity=".8"/><circle cx="137.0" cy="89.5" r="2.2" fill="#B7A6D6" opacity=".8"/></svg>
+
 <div class="wrap">
   <div id="previewFlag" class="preview-flag hidden">Preview mode: answers here aren't saved.</div>
+  <div class="xmas reveal hidden" id="xmas">Merry Christmas <i>&amp;</i> Happy New Year</div>
 
-  <header>
-    <div class="xmas reveal hidden" id="xmas">Merry Christmas &amp; Happy New Year</div>
-    <div class="reveal"><svg class="mono" viewBox="0 0 120 120" width="96" height="96" role="img" aria-label="C and J monogram"><path d="M51.8 106.3 L44.3 104.3 L37.2 101.1 L30.7 96.8 L25.1 91.4 L20.4 85.3 L16.7 78.4 L14.3 71.0 L13.1 63.3 L13.2 55.5 L14.6 47.8 L17.2 40.5 L21.0 33.7 L25.9 27.6 L31.7 22.5" fill="none" stroke="#7D916B" stroke-width="1.1" stroke-linecap="round"/><ellipse cx="45.7" cy="100.3" rx="5.2" ry="2.2" transform="rotate(-122.5 45.7 100.3)" fill="#9CAF88" opacity="1"/><ellipse cx="42.9" cy="108.3" rx="5.2" ry="2.2" transform="rotate(-198.5 42.9 108.3)" fill="#9CAF88" opacity="1"/><ellipse cx="39.3" cy="97.4" rx="5.2" ry="2.2" transform="rotate(-113.0 39.3 97.4)" fill="#9CAF88" opacity="1"/><ellipse cx="35.2" cy="104.8" rx="5.2" ry="2.2" transform="rotate(-189.0 35.2 104.8)" fill="#9CAF88" opacity="1"/><ellipse cx="33.4" cy="93.5" rx="5.2" ry="2.2" transform="rotate(-103.5 33.4 93.5)" fill="#9CAF88" opacity="1"/><ellipse cx="28.1" cy="100.1" rx="5.2" ry="2.2" transform="rotate(-179.5 28.1 100.1)" fill="#9CAF88" opacity="1"/><ellipse cx="28.2" cy="88.6" rx="5.2" ry="2.2" transform="rotate(-94.0 28.2 88.6)" fill="#9CAF88" opacity="1"/><ellipse cx="22.0" cy="94.3" rx="5.2" ry="2.2" transform="rotate(-170.0 22.0 94.3)" fill="#9CAF88" opacity="1"/><ellipse cx="23.9" cy="83.0" rx="5.2" ry="2.2" transform="rotate(-84.5 23.9 83.0)" fill="#9CAF88" opacity="1"/><ellipse cx="16.8" cy="87.5" rx="5.2" ry="2.2" transform="rotate(-160.5 16.8 87.5)" fill="#9CAF88" opacity="1"/><ellipse cx="20.6" cy="76.7" rx="5.2" ry="2.2" transform="rotate(-75.0 20.6 76.7)" fill="#9CAF88" opacity="1"/><ellipse cx="12.9" cy="80.0" rx="5.2" ry="2.2" transform="rotate(-151.0 12.9 80.0)" fill="#9CAF88" opacity="1"/><ellipse cx="18.4" cy="70.0" rx="5.2" ry="2.2" transform="rotate(-65.5 18.4 70.0)" fill="#9CAF88" opacity="1"/><ellipse cx="10.2" cy="72.0" rx="5.2" ry="2.2" transform="rotate(-141.5 10.2 72.0)" fill="#9CAF88" opacity="1"/><ellipse cx="17.3" cy="63.0" rx="5.2" ry="2.2" transform="rotate(-56.0 17.3 63.0)" fill="#9CAF88" opacity="1"/><ellipse cx="8.9" cy="63.6" rx="5.2" ry="2.2" transform="rotate(-132.0 8.9 63.6)" fill="#9CAF88" opacity="1"/><ellipse cx="17.4" cy="55.9" rx="5.2" ry="2.2" transform="rotate(-46.5 17.4 55.9)" fill="#9CAF88" opacity="1"/><ellipse cx="9.0" cy="55.1" rx="5.2" ry="2.2" transform="rotate(-122.5 9.0 55.1)" fill="#9CAF88" opacity="1"/><ellipse cx="18.7" cy="48.9" rx="5.2" ry="2.2" transform="rotate(-37.0 18.7 48.9)" fill="#9CAF88" opacity="1"/><ellipse cx="10.5" cy="46.7" rx="5.2" ry="2.2" transform="rotate(-113.0 10.5 46.7)" fill="#9CAF88" opacity="1"/><ellipse cx="21.1" cy="42.3" rx="5.2" ry="2.2" transform="rotate(-27.5 21.1 42.3)" fill="#9CAF88" opacity="1"/><ellipse cx="13.4" cy="38.8" rx="5.2" ry="2.2" transform="rotate(-103.5 13.4 38.8)" fill="#9CAF88" opacity="1"/><ellipse cx="24.5" cy="36.1" rx="5.2" ry="2.2" transform="rotate(-18.0 24.5 36.1)" fill="#9CAF88" opacity="1"/><ellipse cx="17.6" cy="31.4" rx="5.2" ry="2.2" transform="rotate(-94.0 17.6 31.4)" fill="#9CAF88" opacity="1"/><ellipse cx="29.0" cy="30.5" rx="5.2" ry="2.2" transform="rotate(-8.5 29.0 30.5)" fill="#9CAF88" opacity="1"/><ellipse cx="22.9" cy="24.8" rx="5.2" ry="2.2" transform="rotate(-84.5 22.9 24.8)" fill="#9CAF88" opacity="1"/><ellipse cx="34.2" cy="25.8" rx="5.2" ry="2.2" transform="rotate(1.0 34.2 25.8)" fill="#9CAF88" opacity="1"/><ellipse cx="29.2" cy="19.1" rx="5.2" ry="2.2" transform="rotate(-75.0 29.2 19.1)" fill="#9CAF88" opacity="1"/><circle cx="25.1" cy="91.4" r="1.9" fill="#B7A6D6"/><circle cx="13.2" cy="55.5" r="1.9" fill="#B7A6D6"/><circle cx="25.9" cy="27.6" r="1.9" fill="#B7A6D6"/><path d="M68.2 106.3 L75.7 104.3 L82.8 101.1 L89.3 96.8 L94.9 91.4 L99.6 85.3 L103.3 78.4 L105.7 71.0 L106.9 63.3 L106.8 55.5 L105.4 47.8 L102.8 40.5 L99.0 33.7 L94.1 27.6 L88.3 22.5" fill="none" stroke="#7D916B" stroke-width="1.1" stroke-linecap="round"/><ellipse cx="74.3" cy="100.3" rx="5.2" ry="2.2" transform="rotate(-57.5 74.3 100.3)" fill="#9CAF88" opacity="1"/><ellipse cx="77.1" cy="108.3" rx="5.2" ry="2.2" transform="rotate(18.5 77.1 108.3)" fill="#9CAF88" opacity="1"/><ellipse cx="80.7" cy="97.4" rx="5.2" ry="2.2" transform="rotate(-67.0 80.7 97.4)" fill="#9CAF88" opacity="1"/><ellipse cx="84.8" cy="104.8" rx="5.2" ry="2.2" transform="rotate(9.0 84.8 104.8)" fill="#9CAF88" opacity="1"/><ellipse cx="86.6" cy="93.5" rx="5.2" ry="2.2" transform="rotate(-76.5 86.6 93.5)" fill="#9CAF88" opacity="1"/><ellipse cx="91.9" cy="100.1" rx="5.2" ry="2.2" transform="rotate(-0.5 91.9 100.1)" fill="#9CAF88" opacity="1"/><ellipse cx="91.8" cy="88.6" rx="5.2" ry="2.2" transform="rotate(-86.0 91.8 88.6)" fill="#9CAF88" opacity="1"/><ellipse cx="98.0" cy="94.3" rx="5.2" ry="2.2" transform="rotate(-10.0 98.0 94.3)" fill="#9CAF88" opacity="1"/><ellipse cx="96.1" cy="83.0" rx="5.2" ry="2.2" transform="rotate(-95.5 96.1 83.0)" fill="#9CAF88" opacity="1"/><ellipse cx="103.2" cy="87.5" rx="5.2" ry="2.2" transform="rotate(-19.5 103.2 87.5)" fill="#9CAF88" opacity="1"/><ellipse cx="99.4" cy="76.7" rx="5.2" ry="2.2" transform="rotate(-105.0 99.4 76.7)" fill="#9CAF88" opacity="1"/><ellipse cx="107.1" cy="80.0" rx="5.2" ry="2.2" transform="rotate(-29.0 107.1 80.0)" fill="#9CAF88" opacity="1"/><ellipse cx="101.6" cy="70.0" rx="5.2" ry="2.2" transform="rotate(-114.5 101.6 70.0)" fill="#9CAF88" opacity="1"/><ellipse cx="109.8" cy="72.0" rx="5.2" ry="2.2" transform="rotate(-38.5 109.8 72.0)" fill="#9CAF88" opacity="1"/><ellipse cx="102.7" cy="63.0" rx="5.2" ry="2.2" transform="rotate(-124.0 102.7 63.0)" fill="#9CAF88" opacity="1"/><ellipse cx="111.1" cy="63.6" rx="5.2" ry="2.2" transform="rotate(-48.0 111.1 63.6)" fill="#9CAF88" opacity="1"/><ellipse cx="102.6" cy="55.9" rx="5.2" ry="2.2" transform="rotate(-133.5 102.6 55.9)" fill="#9CAF88" opacity="1"/><ellipse cx="111.0" cy="55.1" rx="5.2" ry="2.2" transform="rotate(-57.5 111.0 55.1)" fill="#9CAF88" opacity="1"/><ellipse cx="101.3" cy="48.9" rx="5.2" ry="2.2" transform="rotate(-143.0 101.3 48.9)" fill="#9CAF88" opacity="1"/><ellipse cx="109.5" cy="46.7" rx="5.2" ry="2.2" transform="rotate(-67.0 109.5 46.7)" fill="#9CAF88" opacity="1"/><ellipse cx="98.9" cy="42.3" rx="5.2" ry="2.2" transform="rotate(-152.5 98.9 42.3)" fill="#9CAF88" opacity="1"/><ellipse cx="106.6" cy="38.8" rx="5.2" ry="2.2" transform="rotate(-76.5 106.6 38.8)" fill="#9CAF88" opacity="1"/><ellipse cx="95.5" cy="36.1" rx="5.2" ry="2.2" transform="rotate(-162.0 95.5 36.1)" fill="#9CAF88" opacity="1"/><ellipse cx="102.4" cy="31.4" rx="5.2" ry="2.2" transform="rotate(-86.0 102.4 31.4)" fill="#9CAF88" opacity="1"/><ellipse cx="91.0" cy="30.5" rx="5.2" ry="2.2" transform="rotate(-171.5 91.0 30.5)" fill="#9CAF88" opacity="1"/><ellipse cx="97.1" cy="24.8" rx="5.2" ry="2.2" transform="rotate(-95.5 97.1 24.8)" fill="#9CAF88" opacity="1"/><ellipse cx="85.8" cy="25.8" rx="5.2" ry="2.2" transform="rotate(-181.0 85.8 25.8)" fill="#9CAF88" opacity="1"/><ellipse cx="90.8" cy="19.1" rx="5.2" ry="2.2" transform="rotate(-105.0 90.8 19.1)" fill="#9CAF88" opacity="1"/><circle cx="94.9" cy="91.4" r="1.9" fill="#B7A6D6"/><circle cx="106.8" cy="55.5" r="1.9" fill="#B7A6D6"/><circle cx="94.1" cy="27.6" r="1.9" fill="#B7A6D6"/><text x="60" y="71" text-anchor="middle" font-family="Cormorant Garamond, Georgia, serif" font-size="33" font-style="italic" fill="#5E4B8B">C<tspan fill="#B7A6D6" font-size="27" dx="1">&amp;</tspan><tspan dx="1">J</tspan></text></svg></div>
-    <div class="eyebrow reveal">Save the Date</div>
-    <h1 class="reveal">Chesney <span class="amp">&amp;</span> Jake</h1>
-    <div class="date reveal">May 22, 2027 · Abney Hall</div>
-    <div class="reveal"><div class="countdown hidden" id="countdown"><b id="days"></b><span id="daysLabel">days to go</span></div></div>
-    <div class="reveal"><svg class="divider" viewBox="0 0 240 40" aria-hidden="true"><path d="M10 20 H92 M148 20 H230" stroke="#9CAF88" stroke-width="1" stroke-linecap="round"/><ellipse cx="112.0" cy="16.8" rx="4.6" ry="1.9" transform="rotate(35.0 112.0 16.8)" fill="#9CAF88" opacity="1"/><ellipse cx="109.0" cy="23.2" rx="4.6" ry="1.9" transform="rotate(-35.0 109.0 23.2)" fill="#9CAF88" opacity="1"/><ellipse cx="106.0" cy="16.8" rx="4.6" ry="1.9" transform="rotate(35.0 106.0 16.8)" fill="#9CAF88" opacity="1"/><ellipse cx="103.0" cy="23.2" rx="4.6" ry="1.9" transform="rotate(-35.0 103.0 23.2)" fill="#9CAF88" opacity="1"/><ellipse cx="100.0" cy="16.8" rx="4.6" ry="1.9" transform="rotate(35.0 100.0 16.8)" fill="#9CAF88" opacity="1"/><ellipse cx="97.0" cy="23.2" rx="4.6" ry="1.9" transform="rotate(-35.0 97.0 23.2)" fill="#9CAF88" opacity="1"/><ellipse cx="94.0" cy="16.8" rx="4.6" ry="1.9" transform="rotate(35.0 94.0 16.8)" fill="#9CAF88" opacity="1"/><ellipse cx="91.0" cy="23.2" rx="4.6" ry="1.9" transform="rotate(-35.0 91.0 23.2)" fill="#9CAF88" opacity="1"/><ellipse cx="128.0" cy="16.8" rx="4.6" ry="1.9" transform="rotate(-35.0 128.0 16.8)" fill="#9CAF88" opacity="1"/><ellipse cx="131.0" cy="23.2" rx="4.6" ry="1.9" transform="rotate(35.0 131.0 23.2)" fill="#9CAF88" opacity="1"/><ellipse cx="134.0" cy="16.8" rx="4.6" ry="1.9" transform="rotate(-35.0 134.0 16.8)" fill="#9CAF88" opacity="1"/><ellipse cx="137.0" cy="23.2" rx="4.6" ry="1.9" transform="rotate(35.0 137.0 23.2)" fill="#9CAF88" opacity="1"/><ellipse cx="140.0" cy="16.8" rx="4.6" ry="1.9" transform="rotate(-35.0 140.0 16.8)" fill="#9CAF88" opacity="1"/><ellipse cx="143.0" cy="23.2" rx="4.6" ry="1.9" transform="rotate(35.0 143.0 23.2)" fill="#9CAF88" opacity="1"/><ellipse cx="146.0" cy="16.8" rx="4.6" ry="1.9" transform="rotate(-35.0 146.0 16.8)" fill="#9CAF88" opacity="1"/><ellipse cx="149.0" cy="23.2" rx="4.6" ry="1.9" transform="rotate(35.0 149.0 23.2)" fill="#9CAF88" opacity="1"/><circle cx="120" cy="20" r="3" fill="#B7A6D6"/></svg></div>
-  </header>
+  <!-- Hero: arched save-the-date card, open envelope with olive + lavender, polaroid -->
+  <section class="collage reveal" aria-label="Save the date">
+    <div class="envart"><svg viewBox="0 0 300 300" overflow="visible" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs><linearGradient id="eb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5A6632"/><stop offset="1" stop-color="#48532A"/></linearGradient><linearGradient id="ef" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#66733A"/><stop offset="1" stop-color="#525E2E"/></linearGradient><pattern id="lin" width="14" height="14" patternUnits="userSpaceOnUse"><rect width="14" height="14" fill="#F4EFE3"/><circle cx="7" cy="7" r="1.3" fill="#B7A6D6" opacity=".55"/></pattern></defs><path d="M8,128 L150,22 L292,128 Z" fill="url(#eb)"/><path d="M22,128 L150,36 L278,128 Z" fill="url(#lin)"/><rect x="8" y="126" width="284" height="166" rx="6" fill="url(#eb)"/><rect x="20" y="126" width="260" height="150" fill="url(#lin)" opacity=".9"/><g><path d="M144.0,262.0 Q109.6,179.9 56.7,97.8" stroke="#7C8653" stroke-width="1.7" fill="none" stroke-linecap="round"/><ellipse cx="96.4" cy="173.9" rx="5.3" ry="3.3" fill="#B7A6D6" transform="rotate(-153 96.4 173.9)"/><ellipse cx="104.8" cy="169.4" rx="5.3" ry="3.3" fill="#8C78B8" transform="rotate(-83 104.8 169.4)"/><ellipse cx="92.5" cy="166.4" rx="5.0" ry="3.1" fill="#8C78B8" transform="rotate(-153 92.5 166.4)"/><ellipse cx="100.5" cy="162.2" rx="5.0" ry="3.1" fill="#6E5C9A" transform="rotate(-83 100.5 162.2)"/><ellipse cx="88.6" cy="158.9" rx="4.8" ry="3.0" fill="#6E5C9A" transform="rotate(-153 88.6 158.9)"/><ellipse cx="96.2" cy="154.9" rx="4.8" ry="3.0" fill="#B7A6D6" transform="rotate(-83 96.2 154.9)"/><ellipse cx="84.5" cy="151.4" rx="4.6" ry="2.8" fill="#B7A6D6" transform="rotate(-153 84.5 151.4)"/><ellipse cx="91.8" cy="147.6" rx="4.6" ry="2.8" fill="#8C78B8" transform="rotate(-83 91.8 147.6)"/><ellipse cx="80.5" cy="144.0" rx="4.4" ry="2.7" fill="#8C78B8" transform="rotate(-153 80.5 144.0)"/><ellipse cx="87.4" cy="140.3" rx="4.4" ry="2.7" fill="#6E5C9A" transform="rotate(-83 87.4 140.3)"/><ellipse cx="76.3" cy="136.5" rx="4.1" ry="2.6" fill="#6E5C9A" transform="rotate(-153 76.3 136.5)"/><ellipse cx="82.9" cy="133.0" rx="4.1" ry="2.6" fill="#B7A6D6" transform="rotate(-83 82.9 133.0)"/><ellipse cx="72.0" cy="129.0" rx="3.9" ry="2.4" fill="#B7A6D6" transform="rotate(-153 72.0 129.0)"/><ellipse cx="78.3" cy="125.7" rx="3.9" ry="2.4" fill="#8C78B8" transform="rotate(-83 78.3 125.7)"/><ellipse cx="67.7" cy="121.5" rx="3.7" ry="2.3" fill="#8C78B8" transform="rotate(-153 67.7 121.5)"/><ellipse cx="73.6" cy="118.4" rx="3.7" ry="2.3" fill="#6E5C9A" transform="rotate(-83 73.6 118.4)"/><ellipse cx="63.3" cy="114.0" rx="3.5" ry="2.1" fill="#6E5C9A" transform="rotate(-153 63.3 114.0)"/><ellipse cx="68.8" cy="111.1" rx="3.5" ry="2.1" fill="#B7A6D6" transform="rotate(-83 68.8 111.1)"/><ellipse cx="58.8" cy="106.5" rx="3.2" ry="2.0" fill="#B7A6D6" transform="rotate(-153 58.8 106.5)"/><ellipse cx="64.0" cy="103.8" rx="3.2" ry="2.0" fill="#8C78B8" transform="rotate(-83 64.0 103.8)"/><ellipse cx="54.3" cy="99.0" rx="3.0" ry="1.9" fill="#8C78B8" transform="rotate(-153 54.3 99.0)"/><ellipse cx="59.1" cy="96.5" rx="3.0" ry="1.9" fill="#6E5C9A" transform="rotate(-83 59.1 96.5)"/><ellipse cx="56.7" cy="97.8" rx="3.1" ry="2.2" fill="#8C78B8"/><path d="M154.0,262.0 Q184.2,163.5 195.9,64.9" stroke="#7C8653" stroke-width="1.7" fill="none" stroke-linecap="round"/><ellipse cx="177.0" cy="152.6" rx="5.3" ry="3.3" fill="#B7A6D6" transform="rotate(-113 177.0 152.6)"/><ellipse cx="186.3" cy="154.6" rx="5.3" ry="3.3" fill="#8C78B8" transform="rotate(-43 186.3 154.6)"/><ellipse cx="179.0" cy="143.8" rx="5.0" ry="3.1" fill="#8C78B8" transform="rotate(-113 179.0 143.8)"/><ellipse cx="187.9" cy="145.7" rx="5.0" ry="3.1" fill="#6E5C9A" transform="rotate(-43 187.9 145.7)"/><ellipse cx="180.9" cy="135.0" rx="4.8" ry="3.0" fill="#6E5C9A" transform="rotate(-113 180.9 135.0)"/><ellipse cx="189.3" cy="136.8" rx="4.8" ry="3.0" fill="#B7A6D6" transform="rotate(-43 189.3 136.8)"/><ellipse cx="182.7" cy="126.1" rx="4.6" ry="2.8" fill="#B7A6D6" transform="rotate(-113 182.7 126.1)"/><ellipse cx="190.8" cy="127.8" rx="4.6" ry="2.8" fill="#8C78B8" transform="rotate(-43 190.8 127.8)"/><ellipse cx="184.4" cy="117.3" rx="4.4" ry="2.7" fill="#8C78B8" transform="rotate(-113 184.4 117.3)"/><ellipse cx="192.1" cy="118.9" rx="4.4" ry="2.7" fill="#6E5C9A" transform="rotate(-43 192.1 118.9)"/><ellipse cx="186.1" cy="108.5" rx="4.1" ry="2.6" fill="#6E5C9A" transform="rotate(-113 186.1 108.5)"/><ellipse cx="193.4" cy="110.0" rx="4.1" ry="2.6" fill="#B7A6D6" transform="rotate(-43 193.4 110.0)"/><ellipse cx="187.7" cy="99.6" rx="3.9" ry="2.4" fill="#B7A6D6" transform="rotate(-113 187.7 99.6)"/><ellipse cx="194.5" cy="101.1" rx="3.9" ry="2.4" fill="#8C78B8" transform="rotate(-43 194.5 101.1)"/><ellipse cx="189.2" cy="90.8" rx="3.7" ry="2.3" fill="#8C78B8" transform="rotate(-113 189.2 90.8)"/><ellipse cx="195.7" cy="92.2" rx="3.7" ry="2.3" fill="#6E5C9A" transform="rotate(-43 195.7 92.2)"/><ellipse cx="190.6" cy="82.0" rx="3.5" ry="2.1" fill="#6E5C9A" transform="rotate(-113 190.6 82.0)"/><ellipse cx="196.7" cy="83.3" rx="3.5" ry="2.1" fill="#B7A6D6" transform="rotate(-43 196.7 83.3)"/><ellipse cx="192.0" cy="73.2" rx="3.2" ry="2.0" fill="#B7A6D6" transform="rotate(-113 192.0 73.2)"/><ellipse cx="197.7" cy="74.4" rx="3.2" ry="2.0" fill="#8C78B8" transform="rotate(-43 197.7 74.4)"/><ellipse cx="193.2" cy="64.3" rx="3.0" ry="1.9" fill="#8C78B8" transform="rotate(-113 193.2 64.3)"/><ellipse cx="198.5" cy="65.5" rx="3.0" ry="1.9" fill="#6E5C9A" transform="rotate(-43 198.5 65.5)"/><ellipse cx="195.9" cy="64.9" rx="3.1" ry="2.2" fill="#8C78B8"/><path d="M150.0,262.0 Q59.7,214.0 11.8,137.5" stroke="#7C8653" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M131.6,251.7 C133.8,236.4 124.5,218.5 114.9,210.4 C113.7,222.9 119.4,242.2 131.6,251.7Z" fill="#A9B38A"/><path d="M131.6,251.7 L117.4,216.6" stroke="#F3EFE2" stroke-opacity=".35" stroke-width=".6" fill="none"/><path d="M114.2,240.8 C100.8,234.5 81.8,238.2 71.8,244.8 C82.9,249.4 102.2,249.5 114.2,240.8Z" fill="#8E9A62"/><path d="M114.2,240.8 L78.1,244.2" stroke="#F3EFE2" stroke-opacity=".35" stroke-width=".6" fill="none"/><path d="M97.7,229.2 C103.0,216.0 98.4,198.2 91.5,189.0 C87.6,199.9 88.6,218.3 97.7,229.2Z" fill="#4E5A2B"/><path d="M97.7,229.2 L92.4,195.0" stroke="#F3EFE2" stroke-opacity=".35" stroke-width=".6" fill="none"/><path d="M82.1,217.0 C70.7,209.6 53.2,210.7 43.4,215.7 C52.9,221.3 70.2,223.7 82.1,217.0Z" fill="#6B7740"/><path d="M82.1,217.0 L49.2,215.9" stroke="#F3EFE2" stroke-opacity=".35" stroke-width=".6" fill="none"/><path d="M67.4,204.3 C72.3,192.3 68.0,176.2 61.5,167.9 C58.0,177.8 59.0,194.5 67.4,204.3Z" fill="#A9B38A"/><path d="M67.4,204.3 L62.4,173.4" stroke="#F3EFE2" stroke-opacity=".35" stroke-width=".6" fill="none"/><path d="M53.7,190.9 C44.0,183.2 28.2,183.1 19.0,186.9 C27.1,192.8 42.5,196.2 53.7,190.9Z" fill="#8E9A62"/><path d="M53.7,190.9 L24.2,187.5" stroke="#F3EFE2" stroke-opacity=".35" stroke-width=".6" fill="none"/><path d="M40.8,176.9 C45.7,166.2 42.1,151.7 36.3,144.2 C32.8,153.0 33.3,167.9 40.8,176.9Z" fill="#4E5A2B"/><path d="M40.8,176.9 L37.0,149.1" stroke="#F3EFE2" stroke-opacity=".35" stroke-width=".6" fill="none"/><path d="M28.9,162.2 C21.4,154.1 7.5,152.1 -1.1,154.6 C5.3,160.8 18.4,165.7 28.9,162.2Z" fill="#6B7740"/><path d="M28.9,162.2 L3.4,155.7" stroke="#F3EFE2" stroke-opacity=".35" stroke-width=".6" fill="none"/><path d="M17.9,147.0 C24.5,138.9 24.5,125.8 21.0,118.1 C15.9,124.9 13.1,137.7 17.9,147.0Z" fill="#A9B38A"/><path d="M17.9,147.0 L20.5,122.4" stroke="#F3EFE2" stroke-opacity=".35" stroke-width=".6" fill="none"/><path d="M11.8,137.5 C6.6,125.7 -7.9,117.2 -18.3,115.7 C-13.7,125.1 -1.1,136.2 11.8,137.5Z" fill="#6B7740"/><path d="M11.8,137.5 L-13.8,119.0" stroke="#F3EFE2" stroke-opacity=".35" stroke-width=".6" fill="none"/><path d="M92.0,224.9 L81.1,232.7" stroke="#7C8653" stroke-width=".9"/><ellipse cx="81.1" cy="238.9" rx="6.5" ry="8.7" fill="#3B3F22" transform="rotate(15 81.1 238.9)"/><ellipse cx="79.1" cy="236.1" rx="1.7" ry="2.5" fill="#fff" opacity=".25"/><path d="M66.2,203.1 L77.0,210.9" stroke="#7C8653" stroke-width=".9"/><ellipse cx="77.0" cy="217.1" rx="6.5" ry="8.7" fill="#3B3F22" transform="rotate(-20 77.0 217.1)"/><ellipse cx="75.0" cy="214.3" rx="1.7" ry="2.5" fill="#fff" opacity=".25"/><path d="M150.0,262.0 Q193.3,164.7 269.3,109.3" stroke="#7C8653" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M159.4,242.2 C174.9,242.7 191.6,231.4 198.6,220.9 C186.0,221.1 167.4,228.9 159.4,242.2Z" fill="#A9B38A"/><path d="M159.4,242.2 L192.7,224.1" stroke="#F3EFE2" stroke-opacity=".35" stroke-width=".6" fill="none"/><path d="M169.5,223.3 C176.6,210.2 174.0,191.1 168.0,180.7 C162.7,191.5 161.5,210.7 169.5,223.3Z" fill="#8E9A62"/><path d="M169.5,223.3 L168.2,187.1" stroke="#F3EFE2" stroke-opacity=".35" stroke-width=".6" fill="none"/><path d="M180.3,205.3 C193.9,209.2 211.2,202.9 219.6,195.0 C208.4,192.3 190.2,195.1 180.3,205.3Z" fill="#4E5A2B"/><path d="M180.3,205.3 L213.7,196.5" stroke="#F3EFE2" stroke-opacity=".35" stroke-width=".6" fill="none"/><path d="M191.8,188.2 C197.6,175.9 194.2,158.7 188.0,149.6 C183.7,159.8 183.6,177.3 191.8,188.2Z" fill="#6B7740"/><path d="M191.8,188.2 L188.6,155.4" stroke="#F3EFE2" stroke-opacity=".35" stroke-width=".6" fill="none"/><path d="M204.0,172.0 C216.7,174.4 231.6,167.0 238.4,159.0 C228.0,157.5 211.9,161.8 204.0,172.0Z" fill="#A9B38A"/><path d="M204.0,172.0 L233.3,160.9" stroke="#F3EFE2" stroke-opacity=".35" stroke-width=".6" fill="none"/><path d="M216.9,156.7 C222.7,145.9 220.0,130.3 214.6,121.9 C210.3,131.0 209.7,146.7 216.9,156.7Z" fill="#8E9A62"/><path d="M216.9,156.7 L214.9,127.2" stroke="#F3EFE2" stroke-opacity=".35" stroke-width=".6" fill="none"/><path d="M230.5,142.4 C240.4,148.7 255.2,147.3 263.5,142.7 C255.3,137.9 240.5,136.2 230.5,142.4Z" fill="#4E5A2B"/><path d="M230.5,142.4 L258.5,142.7" stroke="#F3EFE2" stroke-opacity=".35" stroke-width=".6" fill="none"/><path d="M244.9,128.9 C252.1,120.6 252.6,106.5 249.2,98.2 C243.7,105.3 240.2,118.9 244.9,128.9Z" fill="#6B7740"/><path d="M244.9,128.9 L248.6,102.8" stroke="#F3EFE2" stroke-opacity=".35" stroke-width=".6" fill="none"/><path d="M259.9,116.4 C268.5,122.4 281.6,121.4 289.0,117.3 C281.8,112.8 268.8,110.9 259.9,116.4Z" fill="#A9B38A"/><path d="M259.9,116.4 L284.6,117.2" stroke="#F3EFE2" stroke-opacity=".35" stroke-width=".6" fill="none"/><path d="M269.3,109.3 C280.7,103.3 288.2,88.2 289.0,77.8 C279.9,83.1 269.7,96.4 269.3,109.3Z" fill="#6B7740"/><path d="M269.3,109.3 L286.0,82.5" stroke="#F3EFE2" stroke-opacity=".35" stroke-width=".6" fill="none"/><path d="M184.3,199.0 L173.5,206.8" stroke="#7C8653" stroke-width=".9"/><ellipse cx="173.5" cy="213.0" rx="6.5" ry="8.7" fill="#3B3F22" transform="rotate(-17 173.5 213.0)"/><ellipse cx="171.5" cy="210.2" rx="1.7" ry="2.5" fill="#fff" opacity=".25"/><path d="M205.1,170.6 L216.0,178.4" stroke="#7C8653" stroke-width=".9"/><ellipse cx="216.0" cy="184.6" rx="6.5" ry="8.7" fill="#3B3F22" transform="rotate(-24 216.0 184.6)"/><ellipse cx="213.9" cy="181.8" rx="1.7" ry="2.5" fill="#fff" opacity=".25"/><path d="M228.0,144.9 L217.1,152.7" stroke="#7C8653" stroke-width=".9"/><ellipse cx="217.1" cy="158.9" rx="6.5" ry="8.7" fill="#3B3F22" transform="rotate(1 217.1 158.9)"/><ellipse cx="215.1" cy="156.1" rx="1.7" ry="2.5" fill="#fff" opacity=".25"/><path d="M150.0,262.0 Q143.7,150.7 118.7,39.4" stroke="#7C8653" stroke-width="1.7" fill="none" stroke-linecap="round"/><ellipse cx="132.7" cy="140.3" rx="5.3" ry="3.3" fill="#B7A6D6" transform="rotate(-133 132.7 140.3)"/><ellipse cx="142.1" cy="138.9" rx="5.3" ry="3.3" fill="#8C78B8" transform="rotate(-63 142.1 138.9)"/><ellipse cx="131.4" cy="130.2" rx="5.0" ry="3.1" fill="#8C78B8" transform="rotate(-133 131.4 130.2)"/><ellipse cx="140.4" cy="128.9" rx="5.0" ry="3.1" fill="#6E5C9A" transform="rotate(-63 140.4 128.9)"/><ellipse cx="130.0" cy="120.2" rx="4.8" ry="3.0" fill="#6E5C9A" transform="rotate(-133 130.0 120.2)"/><ellipse cx="138.6" cy="119.0" rx="4.8" ry="3.0" fill="#B7A6D6" transform="rotate(-63 138.6 119.0)"/><ellipse cx="128.5" cy="110.1" rx="4.6" ry="2.8" fill="#B7A6D6" transform="rotate(-133 128.5 110.1)"/><ellipse cx="136.7" cy="109.0" rx="4.6" ry="2.8" fill="#8C78B8" transform="rotate(-63 136.7 109.0)"/><ellipse cx="126.9" cy="100.1" rx="4.4" ry="2.7" fill="#8C78B8" transform="rotate(-133 126.9 100.1)"/><ellipse cx="134.7" cy="99.0" rx="4.4" ry="2.7" fill="#6E5C9A" transform="rotate(-63 134.7 99.0)"/><ellipse cx="125.3" cy="90.0" rx="4.1" ry="2.6" fill="#6E5C9A" transform="rotate(-133 125.3 90.0)"/><ellipse cx="132.7" cy="89.0" rx="4.1" ry="2.6" fill="#B7A6D6" transform="rotate(-63 132.7 89.0)"/><ellipse cx="123.6" cy="80.0" rx="3.9" ry="2.4" fill="#B7A6D6" transform="rotate(-133 123.6 80.0)"/><ellipse cx="130.6" cy="79.0" rx="3.9" ry="2.4" fill="#8C78B8" transform="rotate(-63 130.6 79.0)"/><ellipse cx="121.8" cy="69.9" rx="3.7" ry="2.3" fill="#8C78B8" transform="rotate(-133 121.8 69.9)"/><ellipse cx="128.4" cy="69.0" rx="3.7" ry="2.3" fill="#6E5C9A" transform="rotate(-63 128.4 69.0)"/><ellipse cx="120.0" cy="59.9" rx="3.5" ry="2.1" fill="#6E5C9A" transform="rotate(-133 120.0 59.9)"/><ellipse cx="126.1" cy="59.0" rx="3.5" ry="2.1" fill="#B7A6D6" transform="rotate(-63 126.1 59.0)"/><ellipse cx="118.0" cy="49.9" rx="3.2" ry="2.0" fill="#B7A6D6" transform="rotate(-133 118.0 49.9)"/><ellipse cx="123.8" cy="49.0" rx="3.2" ry="2.0" fill="#8C78B8" transform="rotate(-63 123.8 49.0)"/><ellipse cx="116.0" cy="39.8" rx="3.0" ry="1.9" fill="#8C78B8" transform="rotate(-133 116.0 39.8)"/><ellipse cx="121.4" cy="39.1" rx="3.0" ry="1.9" fill="#6E5C9A" transform="rotate(-63 121.4 39.1)"/><ellipse cx="118.7" cy="39.4" rx="3.1" ry="2.2" fill="#8C78B8"/><path d="M152.0,262.0 Q119.1,188.0 126.4,117.0" stroke="#7C8653" stroke-width="2.2" fill="none" stroke-linecap="round"/><path d="M145.6,246.6 C154.5,235.9 155.8,217.8 152.3,207.1 C145.4,216.1 140.7,233.6 145.6,246.6Z" fill="#A9B38A"/><path d="M145.6,246.6 L151.3,213.0" stroke="#F3EFE2" stroke-opacity=".35" stroke-width=".6" fill="none"/><path d="M140.0,231.3 C135.2,218.8 120.7,209.4 110.0,207.4 C114.3,217.4 126.8,229.5 140.0,231.3Z" fill="#8E9A62"/><path d="M140.0,231.3 L114.5,211.0" stroke="#F3EFE2" stroke-opacity=".35" stroke-width=".6" fill="none"/><path d="M135.3,216.0 C145.0,207.7 148.6,191.5 146.9,181.3 C139.3,188.4 132.6,203.6 135.3,216.0Z" fill="#4E5A2B"/><path d="M135.3,216.0 L145.1,186.5" stroke="#F3EFE2" stroke-opacity=".35" stroke-width=".6" fill="none"/><path d="M131.5,200.9 C129.0,188.9 117.2,178.5 107.8,175.3 C110.2,185.0 119.8,197.5 131.5,200.9Z" fill="#6B7740"/><path d="M131.5,200.9 L111.3,179.2" stroke="#F3EFE2" stroke-opacity=".35" stroke-width=".6" fill="none"/><path d="M128.6,185.7 C138.7,179.8 144.3,166.0 144.2,156.5 C136.3,161.7 127.9,174.1 128.6,185.7Z" fill="#A9B38A"/><path d="M128.6,185.7 L141.9,160.9" stroke="#F3EFE2" stroke-opacity=".35" stroke-width=".6" fill="none"/><path d="M126.6,170.7 C124.4,159.8 113.7,150.5 105.1,147.8 C107.3,156.5 115.9,167.8 126.6,170.7Z" fill="#8E9A62"/><path d="M126.6,170.7 L108.3,151.2" stroke="#F3EFE2" stroke-opacity=".35" stroke-width=".6" fill="none"/><path d="M125.4,155.7 C135.5,152.6 143.1,141.6 144.7,133.2 C136.7,136.1 126.9,145.3 125.4,155.7Z" fill="#4E5A2B"/><path d="M125.4,155.7 L141.8,136.6" stroke="#F3EFE2" stroke-opacity=".35" stroke-width=".6" fill="none"/><path d="M125.1,140.7 C124.2,130.8 115.5,121.7 108.0,118.7 C109.1,126.7 115.7,137.4 125.1,140.7Z" fill="#6B7740"/><path d="M125.1,140.7 L110.6,122.0" stroke="#F3EFE2" stroke-opacity=".35" stroke-width=".6" fill="none"/><path d="M125.7,125.9 C134.8,123.8 142.1,114.5 143.9,107.1 C136.6,109.1 127.4,116.7 125.7,125.9Z" fill="#A9B38A"/><path d="M125.7,125.9 L141.2,109.9" stroke="#F3EFE2" stroke-opacity=".35" stroke-width=".6" fill="none"/><path d="M126.4,117.0 C129.3,105.7 123.7,91.6 117.2,84.8 C115.3,94.1 118.0,108.9 126.4,117.0Z" fill="#6B7740"/><path d="M126.4,117.0 L118.6,89.6" stroke="#F3EFE2" stroke-opacity=".35" stroke-width=".6" fill="none"/><path d="M133.9,210.6 L124.1,217.5" stroke="#7C8653" stroke-width=".9"/><ellipse cx="124.1" cy="223.1" rx="5.9" ry="7.8" fill="#3B3F22" transform="rotate(-0 124.1 223.1)"/><ellipse cx="122.3" cy="220.6" rx="1.5" ry="2.2" fill="#fff" opacity=".25"/></g><path d="M8,150 L150,238 L292,150 L292,286 Q292,292 286,292 L14,292 Q8,292 8,286 Z" fill="url(#ef)"/><path d="M8,150 L150,238 L292,150" fill="none" stroke="#3F4824" stroke-opacity=".35" stroke-width="1"/><path d="M8,292 L120,214 M292,292 L180,214" stroke="#3F4824" stroke-opacity=".18" stroke-width="1"/></svg></div>
+    <div class="arch">
+      <div class="pre">Please save the date<br>for the wedding of</div>
+      <div class="nm">Chesney</div>
+      <div class="amp">&amp;</div>
+      <div class="nm second">Jake</div>
+      <div class="when"><span>May 22, 2027</span><span>Abney Hall</span><span>Greenwood, SC</span></div>
+      <a class="maps" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=Abney+Hall+812+Callison+Hwy+Greenwood+SC+29646">View location</a>
+    </div>
+    <figure class="polaroid" style="margin:0"><div class="tape"></div><img alt="Chesney showing her engagement ring" src="ring.jpg" style="object-position:50% 55%"><div class="cap">She said yes</div></figure>
+    <div class="sprig"><svg viewBox="0 0 220 200" overflow="visible" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M10.0,190.0 Q74.7,101.0 163.2,61.4" stroke="#7C8653" stroke-width="2.2" fill="none" stroke-linecap="round"/><path d="M23.7,172.0 C36.4,176.5 53.3,171.6 61.9,164.8 C51.4,161.6 33.9,163.2 23.7,172.0Z" fill="#A9B38A"/><path d="M23.7,172.0 L56.1,165.9" stroke="#F3EFE2" stroke-opacity=".35" stroke-width=".6" fill="none"/><path d="M38.0,155.1 C45.3,144.4 44.9,127.7 40.7,118.0 C35.1,126.9 32.2,143.5 38.0,155.1Z" fill="#8E9A62"/><path d="M38.0,155.1 L40.3,123.6" stroke="#F3EFE2" stroke-opacity=".35" stroke-width=".6" fill="none"/><path d="M52.7,139.2 C64.4,143.4 79.7,138.8 87.5,132.4 C77.9,129.4 62.0,130.9 52.7,139.2Z" fill="#4E5A2B"/><path d="M52.7,139.2 L82.3,133.4" stroke="#F3EFE2" stroke-opacity=".35" stroke-width=".6" fill="none"/><path d="M68.0,124.4 C74.4,114.5 73.3,99.2 68.9,90.7 C64.1,99.0 62.2,114.1 68.0,124.4Z" fill="#6B7740"/><path d="M68.0,124.4 L68.8,95.7" stroke="#F3EFE2" stroke-opacity=".35" stroke-width=".6" fill="none"/><path d="M83.8,110.7 C92.7,117.7 107.2,117.9 115.7,114.4 C108.2,109.1 94.1,106.0 83.8,110.7Z" fill="#A9B38A"/><path d="M83.8,110.7 L110.9,113.8" stroke="#F3EFE2" stroke-opacity=".35" stroke-width=".6" fill="none"/><path d="M100.2,98.1 C107.4,90.1 108.5,76.4 105.7,68.2 C100.1,74.9 96.2,88.1 100.2,98.1Z" fill="#8E9A62"/><path d="M100.2,98.1 L104.8,72.7" stroke="#F3EFE2" stroke-opacity=".35" stroke-width=".6" fill="none"/><path d="M117.0,86.5 C124.7,93.2 137.7,93.7 145.4,90.7 C138.9,85.6 126.3,82.4 117.0,86.5Z" fill="#4E5A2B"/><path d="M117.0,86.5 L141.1,90.1" stroke="#F3EFE2" stroke-opacity=".35" stroke-width=".6" fill="none"/><path d="M134.4,76.0 C142.6,70.9 146.6,59.4 146.0,51.6 C139.5,56.0 133.1,66.4 134.4,76.0Z" fill="#6B7740"/><path d="M134.4,76.0 L144.2,55.3" stroke="#F3EFE2" stroke-opacity=".35" stroke-width=".6" fill="none"/><path d="M152.2,66.6 C159.1,72.5 170.6,72.8 177.3,69.9 C171.5,65.4 160.4,62.6 152.2,66.6Z" fill="#A9B38A"/><path d="M152.2,66.6 L173.6,69.4" stroke="#F3EFE2" stroke-opacity=".35" stroke-width=".6" fill="none"/><path d="M163.2,61.4 C174.0,58.4 183.1,46.9 185.7,38.1 C177.0,41.0 165.9,50.5 163.2,61.4Z" fill="#6B7740"/><path d="M163.2,61.4 L182.3,41.6" stroke="#F3EFE2" stroke-opacity=".35" stroke-width=".6" fill="none"/><path d="M58.2,133.8 L48.7,140.5" stroke="#7C8653" stroke-width=".9"/><ellipse cx="48.7" cy="145.9" rx="5.7" ry="7.6" fill="#3B3F22" transform="rotate(-11 48.7 145.9)"/><ellipse cx="47.0" cy="143.5" rx="1.5" ry="2.2" fill="#fff" opacity=".25"/><path d="M85.2,109.6 L94.7,116.3" stroke="#7C8653" stroke-width=".9"/><ellipse cx="94.7" cy="121.7" rx="5.7" ry="7.6" fill="#3B3F22" transform="rotate(-21 94.7 121.7)"/><ellipse cx="92.9" cy="119.3" rx="1.5" ry="2.2" fill="#fff" opacity=".25"/><path d="M113.9,88.5 L104.4,95.3" stroke="#7C8653" stroke-width=".9"/><ellipse cx="104.4" cy="100.7" rx="5.7" ry="7.6" fill="#3B3F22" transform="rotate(13 104.4 100.7)"/><ellipse cx="102.7" cy="98.3" rx="1.5" ry="2.2" fill="#fff" opacity=".25"/><path d="M30.0,196.0 Q72.3,124.1 100.1,52.2" stroke="#7C8653" stroke-width="1.3" fill="none" stroke-linecap="round"/><ellipse cx="68.8" cy="115.3" rx="4.1" ry="2.5" fill="#B7A6D6" transform="rotate(-99 68.8 115.3)"/><ellipse cx="75.4" cy="118.5" rx="4.1" ry="2.5" fill="#8C78B8" transform="rotate(-29 75.4 118.5)"/><ellipse cx="72.0" cy="108.9" rx="3.9" ry="2.4" fill="#8C78B8" transform="rotate(-99 72.0 108.9)"/><ellipse cx="78.4" cy="112.0" rx="3.9" ry="2.4" fill="#6E5C9A" transform="rotate(-29 78.4 112.0)"/><ellipse cx="75.2" cy="102.5" rx="3.7" ry="2.3" fill="#6E5C9A" transform="rotate(-99 75.2 102.5)"/><ellipse cx="81.2" cy="105.4" rx="3.7" ry="2.3" fill="#B7A6D6" transform="rotate(-29 81.2 105.4)"/><ellipse cx="78.3" cy="96.1" rx="3.6" ry="2.2" fill="#B7A6D6" transform="rotate(-99 78.3 96.1)"/><ellipse cx="84.0" cy="98.9" rx="3.6" ry="2.2" fill="#8C78B8" transform="rotate(-29 84.0 98.9)"/><ellipse cx="81.3" cy="89.7" rx="3.4" ry="2.1" fill="#8C78B8" transform="rotate(-99 81.3 89.7)"/><ellipse cx="86.8" cy="92.4" rx="3.4" ry="2.1" fill="#6E5C9A" transform="rotate(-29 86.8 92.4)"/><ellipse cx="84.3" cy="83.3" rx="3.2" ry="2.0" fill="#6E5C9A" transform="rotate(-99 84.3 83.3)"/><ellipse cx="89.5" cy="85.8" rx="3.2" ry="2.0" fill="#B7A6D6" transform="rotate(-29 89.5 85.8)"/><ellipse cx="87.2" cy="76.9" rx="3.0" ry="1.9" fill="#B7A6D6" transform="rotate(-99 87.2 76.9)"/><ellipse cx="92.1" cy="79.3" rx="3.0" ry="1.9" fill="#8C78B8" transform="rotate(-29 92.1 79.3)"/><ellipse cx="90.0" cy="70.5" rx="2.9" ry="1.8" fill="#8C78B8" transform="rotate(-99 90.0 70.5)"/><ellipse cx="94.7" cy="72.7" rx="2.9" ry="1.8" fill="#6E5C9A" transform="rotate(-29 94.7 72.7)"/><ellipse cx="92.8" cy="64.1" rx="2.7" ry="1.7" fill="#6E5C9A" transform="rotate(-99 92.8 64.1)"/><ellipse cx="97.2" cy="66.2" rx="2.7" ry="1.7" fill="#B7A6D6" transform="rotate(-29 97.2 66.2)"/><ellipse cx="95.6" cy="57.7" rx="2.5" ry="1.6" fill="#B7A6D6" transform="rotate(-99 95.6 57.7)"/><ellipse cx="99.6" cy="59.7" rx="2.5" ry="1.6" fill="#8C78B8" transform="rotate(-29 99.6 59.7)"/><ellipse cx="98.3" cy="51.3" rx="2.3" ry="1.4" fill="#8C78B8" transform="rotate(-99 98.3 51.3)"/><ellipse cx="102.0" cy="53.1" rx="2.3" ry="1.4" fill="#6E5C9A" transform="rotate(-29 102.0 53.1)"/><ellipse cx="100.1" cy="52.2" rx="2.4" ry="1.7" fill="#8C78B8"/><path d="M16.0,196.0 Q84.4,163.1 139.6,130.3" stroke="#7C8653" stroke-width="1.2" fill="none" stroke-linecap="round"/><ellipse cx="85.7" cy="156.9" rx="3.7" ry="2.3" fill="#B7A6D6" transform="rotate(-63 85.7 156.9)"/><ellipse cx="88.8" cy="162.8" rx="3.7" ry="2.3" fill="#8C78B8" transform="rotate(7 88.8 162.8)"/><ellipse cx="91.2" cy="154.0" rx="3.6" ry="2.2" fill="#8C78B8" transform="rotate(-63 91.2 154.0)"/><ellipse cx="94.2" cy="159.7" rx="3.6" ry="2.2" fill="#6E5C9A" transform="rotate(7 94.2 159.7)"/><ellipse cx="96.7" cy="151.2" rx="3.4" ry="2.1" fill="#6E5C9A" transform="rotate(-63 96.7 151.2)"/><ellipse cx="99.6" cy="156.7" rx="3.4" ry="2.1" fill="#B7A6D6" transform="rotate(7 99.6 156.7)"/><ellipse cx="102.1" cy="148.4" rx="3.3" ry="2.0" fill="#B7A6D6" transform="rotate(-63 102.1 148.4)"/><ellipse cx="104.9" cy="153.6" rx="3.3" ry="2.0" fill="#8C78B8" transform="rotate(7 104.9 153.6)"/><ellipse cx="107.5" cy="145.6" rx="3.1" ry="1.9" fill="#8C78B8" transform="rotate(-63 107.5 145.6)"/><ellipse cx="110.1" cy="150.5" rx="3.1" ry="1.9" fill="#6E5C9A" transform="rotate(7 110.1 150.5)"/><ellipse cx="112.9" cy="142.7" rx="2.9" ry="1.8" fill="#6E5C9A" transform="rotate(-63 112.9 142.7)"/><ellipse cx="115.3" cy="147.4" rx="2.9" ry="1.8" fill="#B7A6D6" transform="rotate(7 115.3 147.4)"/><ellipse cx="118.1" cy="139.9" rx="2.8" ry="1.7" fill="#B7A6D6" transform="rotate(-63 118.1 139.9)"/><ellipse cx="120.5" cy="144.3" rx="2.8" ry="1.7" fill="#8C78B8" transform="rotate(7 120.5 144.3)"/><ellipse cx="123.4" cy="137.1" rx="2.6" ry="1.6" fill="#8C78B8" transform="rotate(-63 123.4 137.1)"/><ellipse cx="125.6" cy="141.2" rx="2.6" ry="1.6" fill="#6E5C9A" transform="rotate(7 125.6 141.2)"/><ellipse cx="128.5" cy="134.2" rx="2.5" ry="1.5" fill="#6E5C9A" transform="rotate(-63 128.5 134.2)"/><ellipse cx="130.6" cy="138.1" rx="2.5" ry="1.5" fill="#B7A6D6" transform="rotate(7 130.6 138.1)"/><ellipse cx="133.6" cy="131.4" rx="2.3" ry="1.4" fill="#B7A6D6" transform="rotate(-63 133.6 131.4)"/><ellipse cx="135.6" cy="135.1" rx="2.3" ry="1.4" fill="#8C78B8" transform="rotate(7 135.6 135.1)"/><ellipse cx="138.7" cy="128.6" rx="2.1" ry="1.3" fill="#8C78B8" transform="rotate(-63 138.7 128.6)"/><ellipse cx="140.5" cy="132.0" rx="2.1" ry="1.3" fill="#6E5C9A" transform="rotate(7 140.5 132.0)"/><ellipse cx="139.6" cy="130.3" rx="2.2" ry="1.5" fill="#8C78B8"/></svg></div>
+  </section>
 
-  <section class="vidwide reveal" aria-label="A message from Chesney and Jake">
+  <div class="sh reveal"><span class="script">A Note from Us</span><span class="caps">Press play</span><div class="rule"><i></i></div></div>
+  <section class="frame reveal" aria-label="A message from Chesney and Jake">
     <div class="video" id="videoBox">
       <div id="player"></div>
-      <div class="ph" id="videoPh"><div class="play"></div>Our video is coming soon</div>
+      <div class="ph" id="videoPh"><div class="play"></div><div class="script">Our video is coming soon</div></div>
     </div>
   </section>
 
-  <section class="card reveal" id="formCard" aria-labelledby="q">
+  <section class="rsvp reveal" id="formCard" aria-labelledby="q">
     <div id="formView">
-      <h2 id="q">How would you like to receive your wedding invitation?</h2>
-      <p class="sub">Let us know so we can plan our invitations. It only takes a moment.</p>
+      <h2 id="q">Kindly Let Us Know</h2>
+      <div class="lead">How would you like to receive your wedding invitation?</div>
+      <p class="sub">It only takes a moment.</p>
 
       <label class="step" for="nameInput">1 · Find your name</label>
       <div id="searchBox" class="search">
@@ -205,7 +273,7 @@
         </button>
       </div>
 
-      <label class="step" for="contact">3 · Best email or phone <span style="text-transform:none;letter-spacing:0;color:var(--muted)">(optional)</span></label>
+      <label class="step" for="contact">3 · Best email or phone <span style="text-transform:none;letter-spacing:0;font-weight:500;color:rgba(247,243,234,.7)">(optional)</span></label>
       <input id="contact" type="text" inputmode="email" placeholder="So your digital invitation reaches you">
 
       <button class="btn" id="submitBtn" type="button" disabled>Send my answer</button>
@@ -216,30 +284,36 @@
       <div class="check"></div>
       <h2 id="thanksTitle">Thank you!</h2>
       <p class="sub" id="thanksText"></p>
-      <a class="btn alt hidden" id="addressBtn" target="_blank" rel="noopener">Share your contact info &amp; address</a>
+      <a class="btn lav hidden" id="addressBtn" target="_blank" rel="noopener">Share your contact info &amp; address</a>
       <a class="btn ghost hidden" id="websiteBtn" target="_blank" rel="noopener">Visit our wedding website</a>
       <button class="skip" id="againBtn" type="button">Answer for someone else</button>
     </div>
   </section>
 
-  <section class="gallery2" aria-label="Photos of Chesney and Jake">
-    <figure class="photo"><img alt="Jake and Chesney hugging on a Charleston street" style="object-position:50% 35%" src="stroll.jpg"></figure>
-    <figure class="photo"><img alt="Chesney and Jake walking arm in arm under a palm tree" style="object-position:50% 68%" src="palms.jpg"></figure>
-    <figure class="photo"><img alt="Chesney and Jake nose to nose by a window with dark shutters" style="object-position:50% 52%" src="shutters.jpg"></figure>
-    <figure class="photo"><img alt="Chesney laughing as she and Jake walk down the street" style="object-position:50% 30%" src="laugh.jpg"></figure>
+  <div class="sh reveal"><span class="script">Us, Lately</span><span class="caps">Charleston · 2026</span><div class="rule"><i></i></div></div>
+  <section class="gallery reveal" aria-label="Photos of Chesney and Jake">
+    <figure class="polaroid" style="margin:0"><div class="tape"></div><img alt="Jake and Chesney hugging on a Charleston street" style="object-position:50% 35%" src="stroll.jpg"><div class="cap">Charleston</div></figure>
+    <figure class="polaroid" style="margin:0"><div class="tape"></div><img alt="Chesney and Jake walking arm in arm under a palm tree" style="object-position:50% 68%" src="palms.jpg"><div class="cap">Arm in arm</div></figure>
+    <figure class="polaroid" style="margin:0"><div class="tape"></div><img alt="Chesney and Jake nose to nose by a window with dark shutters" style="object-position:50% 52%" src="shutters.jpg"><div class="cap">Always us</div></figure>
+    <figure class="polaroid" style="margin:0"><div class="tape"></div><img alt="Chesney laughing as she and Jake walk down the street" style="object-position:50% 30%" src="laugh.jpg"><div class="cap">Forever laughing</div></figure>
   </section>
-
-  <section class="card cal reveal" aria-labelledby="calTitle">
-    <h2 id="calTitle">Mark your calendar</h2>
-    <p class="sub" style="margin-bottom:0">Saturday, May 22, 2027 · Abney Hall</p>
-    <div class="row">
-      <a class="btn" id="icsBtn" target="_blank" rel="noopener">Apple / Outlook</a>
-      <a class="btn ghost" id="gcalBtn" target="_blank" rel="noopener">Google Calendar</a>
-    </div>
-  </section>
-
-  <footer>With love, Chesney &amp; Jake · Formal invitation to follow</footer>
 </div>
+
+<section class="band" aria-label="Countdown">
+  <div class="nm">Chesney <i>&amp;</i> Jake</div>
+  <div class="when">Saturday · May 22, 2027 · Abney Hall</div>
+  <div class="cd" id="countdown" aria-live="off">
+    <div><b id="cdD">--</b><span>Days</span></div><div class="sep">:</div>
+    <div><b id="cdH">--</b><span>Hours</span></div><div class="sep">:</div>
+    <div><b id="cdM">--</b><span>Minutes</span></div><div class="sep">:</div>
+    <div><b id="cdS">--</b><span>Seconds</span></div>
+  </div>
+  <div class="row">
+    <a class="btn" id="icsBtn" target="_blank" rel="noopener">Apple / Outlook</a>
+    <a class="btn ghost" id="gcalBtn" target="_blank" rel="noopener">Google Calendar</a>
+  </div>
+  <footer>With love · Formal invitation to follow</footer>
+</section>
 
 <script>
   // ===================== SETTINGS =====================
@@ -288,16 +362,19 @@
   // Safety net: never leave anything hidden
   setTimeout(function(){ startReveal(); setTimeout(function(){ document.querySelectorAll('.reveal').forEach(function(el){ el.classList.add('in'); }); }, 2500); }, 4000);
 
-  // ---------- Countdown ----------
+  // ---------- Live countdown (to 5:00 PM ceremony, Eastern) ----------
   (function(){
-    var now = new Date(), today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-    var days = Math.round((new Date(2027, 4, 22) - today) / 86400000);
-    var box = document.getElementById('countdown');
-    if (days > 1){ document.getElementById('days').textContent = days; }
-    else if (days === 1){ document.getElementById('days').textContent = '1'; document.getElementById('daysLabel').textContent = 'day to go'; }
-    else if (days === 0){ document.getElementById('days').textContent = 'Today'; document.getElementById('daysLabel').textContent = 'is the day'; }
-    else return;
-    box.classList.remove('hidden');
+    var target = new Date('2027-05-22T17:00:00-04:00').getTime();
+    var D=document.getElementById('cdD'),H=document.getElementById('cdH'),M=document.getElementById('cdM'),S=document.getElementById('cdS');
+    function pad(n){ return (n<10?'0':'')+n; }
+    function tick(){
+      var ms = target - Date.now();
+      if (ms <= 0){ document.getElementById('countdown').innerHTML = '<div style="font-family:var(--script);font-size:44px">Today is the day</div>'; return; }
+      var s = Math.floor(ms/1000);
+      D.textContent = Math.floor(s/86400); H.textContent = pad(Math.floor(s%86400/3600)); M.textContent = pad(Math.floor(s%3600/60)); S.textContent = pad(s%60);
+      setTimeout(tick, 1000 - (Date.now() % 1000));
+    }
+    tick();
   })();
 
   // ---------- Christmas greeting + snow (turn off automatically after Jan 6, 2027) ----------
@@ -310,7 +387,7 @@
     var cv = document.getElementById('snow'), cx = cv.getContext('2d'), W, H, dpr = Math.min(window.devicePixelRatio || 1, 2), flakes = [];
     function size(){ W = cv.clientWidth; H = cv.clientHeight; cv.width = W * dpr; cv.height = H * dpr; cx.setTransform(dpr,0,0,dpr,0,0); }
     size(); window.addEventListener('resize', size);
-    var colors = ['rgba(183,166,214,.55)','rgba(156,175,136,.45)','rgba(255,255,255,.95)'];
+    var colors = ['rgba(183,166,214,.6)','rgba(122,134,80,.35)','rgba(255,255,255,.95)'];
     for (var i = 0; i < 38; i++) flakes.push({ x:Math.random()*W, y:Math.random()*H, r:1.2+Math.random()*2.6, s:.25+Math.random()*.6, d:Math.random()*6.28, c:colors[i%3] });
     (function tick(){
       cx.clearRect(0,0,W,H);
@@ -328,7 +405,7 @@
     if (REDUCED) return;
     var cv = document.getElementById('confetti'), cx = cv.getContext('2d'), dpr = Math.min(window.devicePixelRatio || 1, 2);
     var W = cv.clientWidth, H = cv.clientHeight; cv.width = W*dpr; cv.height = H*dpr; cx.setTransform(dpr,0,0,dpr,0,0);
-    var cols = ['#B7A6D6','#5E4B8B','#9CAF88','#5F7350','#F3E5AB','#E9D489'], bits = [], t0 = performance.now();
+    var cols = ['#B7A6D6','#8C78B8','#4E5A2B','#7A8650','#F7F3EA','#E6DCC2'], bits = [], t0 = performance.now();
     for (var i = 0; i < 140; i++){
       var a = -Math.PI/2 + (Math.random()-.5)*1.6, v = 7 + Math.random()*8;
       bits.push({ x:W/2, y:H*.55, vx:Math.cos(a)*v, vy:Math.sin(a)*v, w:5+Math.random()*5, h:3+Math.random()*4, r:Math.random()*6, vr:(Math.random()-.5)*.3, c:cols[i%cols.length] });
