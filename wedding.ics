@@ -1,13 +1,13 @@
 BEGIN:VCALENDAR
 VERSION:2.0
-PRODID:-//Chesney & Jake//Save the Date//EN
+PRODID:-//Chesney & Jacob//Save the Date//EN
 METHOD:PUBLISH
 BEGIN:VEVENT
 UID:chesney-jake-20270522@savethedate
 DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20270522
 DTEND;VALUE=DATE:20270523
-SUMMARY:Chesney & Jake's Wedding
+SUMMARY:Chesney & Jacob's Wedding
 LOCATION:Abney Hall
 DESCRIPTION:Save the date! Formal invitation to follow.
 END:VEVENT
