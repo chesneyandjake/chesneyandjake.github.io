@@ -270,6 +270,16 @@
   /* big monitors: scale the whole composition up instead of leaving wide empty margins */
   @media (min-width:1760px){.wrap,.band>*{zoom:1.16}}
   @media (min-width:2200px){.wrap,.band>*{zoom:1.38}}
+  /* ---------- Our video (portrait) ---------- */
+  .frame.portrait{max-width:400px;margin-left:auto;margin-right:auto}
+  .frame.portrait .video{aspect-ratio:9/16;background:#2e3320}
+  .video video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;background:#2e3320}
+  .ph.vidplay{border:0;margin:0;cursor:pointer;font:inherit;color:inherit;justify-content:flex-end;padding-bottom:12%;
+    background:linear-gradient(to bottom,rgba(46,51,32,0) 45%,rgba(46,51,32,.55));transition:opacity .3s}
+  .ph.vidplay .play{background:rgba(46,51,32,.35);backdrop-filter:blur(2px);-webkit-backdrop-filter:blur(2px)}
+  .ph.vidplay:hover .play{background:rgba(46,51,32,.55)}
+  .ph.vidplay.hidden{opacity:0;pointer-events:none;display:flex}
+  @media (min-width:1040px){ .spread>.frame.portrait{max-width:420px;padding:14px} }
 </style>
 </head>
 <body>
@@ -310,10 +320,10 @@
   </section>
 
   <div class="sh reveal"><span class="script">A Note from Us</span><span class="caps">Press play</span><div class="rule"><i></i></div></div>
-  <section class="frame reveal" aria-label="A message from Chesney and Jacob">
+  <section class="frame portrait reveal" aria-label="A message from Chesney and Jacob">
     <div class="video" id="videoBox">
-      <div id="player"></div>
-      <div class="ph" id="videoPh"><div class="play"></div><div class="script">Our video is coming soon</div></div>
+      <video id="noteVideo" src="video.mp4" poster="video-poster.jpg" playsinline preload="metadata"></video>
+      <button type="button" class="ph vidplay" id="videoPh" aria-label="Play our video"><div class="play"></div></button>
     </div>
   </section>
 
@@ -533,7 +543,18 @@
   // ---------- Video ----------
   var formCard = document.getElementById('formCard');
   function goToQuestion(){ formCard.scrollIntoView({behavior:'smooth', block:'start'}); }
-  if (!unset(VIDEO_ID)) {
+  var noteVideo = document.getElementById('noteVideo'), videoPh = document.getElementById('videoPh');
+  if (noteVideo) {
+    videoPh.addEventListener('click', function(){
+      noteVideo.controls = true; videoPh.classList.add('hidden');
+      var p = noteVideo.play(); if (p && p.catch) p.catch(function(){});
+    });
+    noteVideo.addEventListener('play', function(){ videoPh.classList.add('hidden'); });
+    noteVideo.addEventListener('ended', function(){
+      noteVideo.controls = false; videoPh.classList.remove('hidden');
+      setTimeout(goToQuestion, 600);
+    });
+  } else if (!unset(VIDEO_ID)) {
     document.getElementById('videoPh').classList.add('hidden');
     var tag = document.createElement('script'); tag.src = 'https://www.youtube.com/iframe_api'; document.head.appendChild(tag);
     window.onYouTubeIframeAPIReady = function(){
