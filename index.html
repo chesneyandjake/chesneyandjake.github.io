@@ -282,6 +282,8 @@
   @media (min-width:1040px){ .spread>.frame.portrait{max-width:420px;padding:14px} }
   /* ---------- Dec 9 edits: greeting is the page heading; video + form side by side on desktop ---------- */
   .sh.top{margin-top:18px}
+  #xmas .nw{white-space:nowrap}
+  @media (max-width:759px){ #xmas{font-size:clamp(30px,11.6vw,52px)} }
   #xmas i{font-family:var(--serif);font-style:italic;font-weight:500;font-size:.78em;color:var(--lav-2);padding:0 .06em}
   .sh .script{text-wrap:balance}
   .gallery .polaroid{padding:5% 5% 13%}
@@ -326,7 +328,6 @@
     <div id="formView">
       <h2 id="q">Kindly Let Us Know</h2>
       <div class="lead">How would you like to receive your wedding invitation?</div>
-      <p class="sub">It only takes a moment.</p>
 
       <label class="step" for="nameInput">1 · Find your name</label>
       <div id="searchBox" class="search">
@@ -459,7 +460,7 @@
     var now = new Date();
     var season = now >= new Date(2026, 10, 15) && now < new Date(2027, 0, 7);
     if (!season) return;
-    document.getElementById('xmas').innerHTML = 'Merry Christmas <i>&amp;</i> Happy New Year';
+    document.getElementById('xmas').innerHTML = 'Merry Christmas<br><span class="nw"><i>&amp;</i> Happy New Year</span>';
     if (REDUCED) return;
     var cv = document.getElementById('snow'), cx = cv.getContext('2d'), W, H, dpr = Math.min(window.devicePixelRatio || 1, 2), flakes = [];
     function size(){ W = cv.clientWidth; H = cv.clientHeight; cv.width = W * dpr; cv.height = H * dpr; cx.setTransform(dpr,0,0,dpr,0,0); }
