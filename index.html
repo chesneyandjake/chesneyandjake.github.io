@@ -193,6 +193,7 @@
   .cd span{display:block;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--lav);margin-top:6px}
   .cd .sep{min-width:0;font-size:34px;line-height:1;opacity:.5}
   .band .row{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:420px;margin:22px auto 0}
+  .band .btn.site{max-width:440px;margin:18px auto 0}
   .band .row .btn{margin-top:0;font-size:12px;padding:12px 10px;display:flex;align-items:center;justify-content:center;min-height:50px}
   .band footer{margin-top:22px;font-family:var(--serif);font-weight:600;text-transform:uppercase;letter-spacing:.18em;font-size:11px;color:rgba(247,243,234,.7)}
 
@@ -362,7 +363,7 @@
       <h2 id="thanksTitle">Thank you!</h2>
       <p class="sub" id="thanksText"></p>
       <a class="btn lav hidden" id="addressBtn" target="_blank" rel="noopener">Share your contact info &amp; address</a>
-      <a class="btn ghost hidden" id="websiteBtn" target="_blank" rel="noopener">Visit our wedding website</a>
+      <a class="btn lav hidden" id="websiteBtn" target="_blank" rel="noopener">Visit our wedding website</a>
       <button class="skip" id="againBtn" type="button">Answer for someone else</button>
     </div>
   </section>
@@ -390,6 +391,7 @@
     <a class="btn" id="icsBtn" target="_blank" rel="noopener">Apple / Outlook</a>
     <a class="btn ghost" id="gcalBtn" target="_blank" rel="noopener">Google Calendar</a>
   </div>
+  <a class="btn lav site" href="https://withjoy.com/chesney-and-jacob" target="_blank" rel="noopener">Visit our wedding website</a>
   <footer>With love · Formal invitation to follow</footer>
 </section>
 
@@ -401,9 +403,9 @@
     // YouTube video ID, e.g. for https://youtu.be/AbC123xyz use 'AbC123xyz'
     VIDEO_ID: '',
     // Joy contact & address form (shown to every guest after they answer)
-    ADDRESS_FORM_URL: 'https://withjoy.com/contact/KcXe5rYgol/landing',
+    ADDRESS_FORM_URL: '',
     // Joy wedding website (leave '' until it's published)
-    WEBSITE_URL: ''
+    WEBSITE_URL: 'https://withjoy.com/chesney-and-jacob'
   };
   // ====================================================
   var VIDEO_ID = CONFIG.VIDEO_ID, ADDRESS_FORM_URL = CONFIG.ADDRESS_FORM_URL, WEBSITE_URL = CONFIG.WEBSITE_URL;
@@ -617,7 +619,7 @@
         var who2 = (res.members && res.members.length > 1 && hh && hh !== state.name) ? hh : first;
         document.getElementById('thanksTitle').textContent = 'Thank you, ' + who2 + '!';
         var who = (res.members && res.members.length > 1) ? ' for ' + res.members.join(', ') : '';
-        document.getElementById('thanksText').textContent = 'We saved “' + res.preference + '”' + who + '. We can’t wait to celebrate with you.' + (ADDRESS_FORM_URL ? ' One last step: share your contact info' + (res.preference === 'Digital + paper' ? ' and mailing address' : '') + ' so your invitation reaches you.' : '');
+        document.getElementById('thanksText').textContent = 'We saved “' + res.preference + '”' + who + '. We can’t wait to celebrate with you.' + (ADDRESS_FORM_URL ? ' One last step: share your contact info' + (res.preference === 'Digital + paper' ? ' and mailing address' : '') + ' so your invitation reaches you.' : (WEBSITE_URL ? ' Explore our wedding website for the weekend details, travel and places to stay.' : ''));
         var addr = document.getElementById('addressBtn');
         if (ADDRESS_FORM_URL){ addr.href = ADDRESS_FORM_URL; addr.classList.remove('hidden'); } else { addr.classList.add('hidden'); }
         var web = document.getElementById('websiteBtn');
