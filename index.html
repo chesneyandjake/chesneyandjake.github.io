@@ -286,6 +286,9 @@
   #xmas .nw{white-space:nowrap}
   @media (max-width:759px){ #xmas{font-size:clamp(30px,11.6vw,52px)} }
   #xmas i{font-family:var(--serif);font-style:italic;font-weight:500;font-size:.78em;color:var(--lav-2);padding:0 .06em}
+  #xmas{position:relative;display:inline-block;line-height:1.3}
+  #xmas .xl{display:block;white-space:nowrap}
+  #xmas i.xamp{position:absolute;left:50%;top:50%;transform:translate(-50%,-52%);font-size:.5em;line-height:1;padding:0}
   .sh .script{text-wrap:balance}
   .gallery .polaroid{padding:5% 5% 13%}
   @media (min-width:1040px){
@@ -462,7 +465,8 @@
     var now = new Date();
     var season = now >= new Date(2026, 10, 15) && now < new Date(2027, 0, 7);
     if (!season) return;
-    document.getElementById('xmas').innerHTML = 'Merry Christmas<br><span class="nw"><i>&amp;</i> Happy New Year</span>';
+    document.getElementById('xmas').innerHTML = '<span class="xl">Merry Christmas</span><i class="xamp" aria-hidden="true">&amp;</i><span class="xl">Happy New Year</span>';
+    document.getElementById('xmas').setAttribute('aria-label','Merry Christmas and Happy New Year');
     if (REDUCED) return;
     var cv = document.getElementById('snow'), cx = cv.getContext('2d'), W, H, dpr = Math.min(window.devicePixelRatio || 1, 2), flakes = [];
     function size(){ W = cv.clientWidth; H = cv.clientHeight; cv.width = W * dpr; cv.height = H * dpr; cx.setTransform(dpr,0,0,dpr,0,0); }
